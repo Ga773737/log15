@@ -19,7 +19,7 @@
 :root{
   --bg:#EDF1EF; --surface:#FFFFFF; --surface2:#F4F7F5; --ink:#1C2321; --muted:#5F6B66; --line:#D3DBD7; --line2:#B9C4BF;
   --accent:#2B5E51; --on-accent:#FFFFFF; --good:#3F9A7E; --warn:#D9A43B; --bad:#D0624F; --on-cat:#1C2321;
-  --sun:#C2513F; --sat:#3E6CA8;
+  --sun:#C2513F; --sat:#3E6CA8; --per:#D9668A;
   --k-sleep:#8E9BD6; --k-nap:#B6BFEA; --k-deep:#4FA58E; --k-work:#A3D3C3; --k-talk:#8DB8DD; --k-meal:#EDBE6A;
   --k-break:#D3CCBC; --k-move:#BBA3D8; --k-exercise:#E8907F; --k-chores:#D9BB96; --k-hobby:#EFA6C2; --k-idle:#B9BEBC;
   --k-bath:#9ED6E3; --k-social:#F2B48A; --k-outing:#A8D88E; --k-clinic:#9FB7C9; --k-draw:#E3C4F0; --k-makeup:#F7C6D0; --k-pa:#E8D44D; --k-read:#DCE58F; --k-other:#DDD6EA;
@@ -31,7 +31,7 @@
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#121715; --surface:#1A211F; --surface2:#202926; --ink:#E5ECE9; --muted:#93A19B; --line:#2D3734; --line2:#3E4A46;
   --accent:#7CC3AC; --on-accent:#0E1513; --good:#5DB898; --warn:#D8AA4F; --bad:#E07A66; --on-cat:#EEF3F1;
-  --sun:#E5806E; --sat:#7EA6DB;
+  --sun:#E5806E; --sat:#7EA6DB; --per:#E38BA6;
   --k-sleep:#4D5A9C; --k-nap:#5E68A3; --k-deep:#2C7864; --k-work:#4B8273; --k-talk:#3E6E95; --k-meal:#A27A27;
   --k-break:#6A6556; --k-move:#6C5990; --k-exercise:#9E4C40; --k-chores:#836748; --k-hobby:#9A5571; --k-idle:#565C5A;
   --k-bath:#2F7484; --k-social:#9A5A35; --k-outing:#4F7E3A; --k-clinic:#4A6275; --k-draw:#7A4F8E; --k-makeup:#9B5D6B; --k-pa:#8C7E14; --k-read:#7A8030; --k-other:#585270;
@@ -40,7 +40,7 @@
 :root[data-theme="dark"]{
   --bg:#121715; --surface:#1A211F; --surface2:#202926; --ink:#E5ECE9; --muted:#93A19B; --line:#2D3734; --line2:#3E4A46;
   --accent:#7CC3AC; --on-accent:#0E1513; --good:#5DB898; --warn:#D8AA4F; --bad:#E07A66; --on-cat:#EEF3F1;
-  --sun:#E5806E; --sat:#7EA6DB;
+  --sun:#E5806E; --sat:#7EA6DB; --per:#E38BA6;
   --k-sleep:#4D5A9C; --k-nap:#5E68A3; --k-deep:#2C7864; --k-work:#4B8273; --k-talk:#3E6E95; --k-meal:#A27A27;
   --k-break:#6A6556; --k-move:#6C5990; --k-exercise:#9E4C40; --k-chores:#836748; --k-hobby:#9A5571; --k-idle:#565C5A;
   --k-bath:#2F7484; --k-social:#9A5A35; --k-outing:#4F7E3A; --k-clinic:#4A6275; --k-draw:#7A4F8E; --k-makeup:#9B5D6B; --k-pa:#8C7E14; --k-read:#7A8030; --k-other:#585270;
@@ -162,6 +162,67 @@ h2:first-child{margin-top:4px}
 .sl .st{margin-left:auto;font-size:16px;letter-spacing:2px;flex:none;line-height:1}
 .sl.other .blk{background:repeating-linear-gradient(135deg,var(--cc) 0 8px,color-mix(in srgb,var(--cc) 70%,var(--surface)) 8px 16px)}
 .stc{display:flex;flex-wrap:wrap;gap:6px}
+.alert{background:color-mix(in srgb,var(--warn) 18%,var(--surface));border:1px solid color-mix(in srgb,var(--warn) 55%,var(--line));border-radius:8px;padding:8px 12px;font-size:13px;margin-bottom:10px}
+.cyc{font-size:12.5px;color:var(--muted);margin:-2px 0 10px;padding-inline:2px}
+.cyc b{color:var(--ink);font-weight:500}
+.dc.per .dn{box-shadow:inset 0 0 0 2px var(--per)}
+.dc.today.per .dn{box-shadow:0 0 0 2px var(--per)}
+.dc.pred .dn{outline:1.5px dashed var(--per);outline-offset:-1px}
+.dc .ach{position:absolute;left:4px;top:3px;font-size:10px;color:var(--warn);line-height:1}
+.dc .ach.rb,.legend .rbs{background:linear-gradient(90deg,#FF6B6B,#FFB347,#E8C400,#4CC47A,#4F9BFF,#A57BFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dc .pdn{position:absolute;right:4px;top:2px;font-size:11px;font-weight:700;color:var(--sat);line-height:1}
+.sy{flex-wrap:wrap;justify-content:center}
+.sy i.mmk,.legend i.mmk{color:var(--on-accent);background:var(--bad)}
+.legend .per0{display:inline-block;width:11px;height:11px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--per);vertical-align:-1px;margin-right:3px}
+.legend .pred0{display:inline-block;width:11px;height:11px;border-radius:50%;outline:1.5px dashed var(--per);outline-offset:-1px;vertical-align:-1px;margin-right:3px}
+.meds{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.medbtn{display:grid;gap:1px;justify-items:start;text-align:left;padding:10px 12px;border-radius:10px;border:1.5px dashed var(--line2);background:var(--surface2)}
+.medbtn .mt{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.medbtn b{font-size:15px}
+.medbtn .mx{font-size:12px;color:var(--muted)}
+.medbtn.on{border-style:solid;border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--surface))}
+.medbtn.on .mx{color:var(--accent);font-weight:700}
+textarea.short{min-height:64px}
+.tag.rb.on,.rbsel .rbb[aria-pressed="true"]{border-color:transparent;color:#2A2233;font-weight:700;background:linear-gradient(90deg,#FFB3BA,#FFDFBA,#FFF5BA,#BAF2C9,#BAE1FF,#D7BAFF,#FFB3BA);background-size:200% 100%;animation:rbm 5s linear infinite}
+@keyframes rbm{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.tag.rb.on,.rbsel .rbb[aria-pressed="true"]{animation:none}}
+.achother{display:grid;gap:8px;margin-top:10px}
+.rbsel{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--muted)}
+.rbsel button{padding:6px 12px;border-radius:999px;border:1px solid var(--line);font-size:12.5px;background:var(--surface);color:var(--ink)}
+.rbsel button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:700}
+.copybtn{width:100%;margin-bottom:8px;padding:9px 12px;border-radius:8px;border:1px dashed var(--accent);color:var(--accent);font-size:13px;font-weight:700;background:var(--surface)}
+.wxset p{margin:0;font-size:13px}
+.row2{display:flex;gap:8px}
+.row2 .btn{flex:none;padding:0 16px}
+.wxres{display:grid;gap:6px}
+.wxres:empty{display:none}
+.wxres button{text-align:left;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface2);font-size:13.5px}
+#wxMsg:empty{display:none}
+.phw{overflow-x:auto}
+table.ph{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.ph th,.ph td{padding:8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+.ph tr:last-child td{border-bottom:0}
+.ph th{font-weight:500;font-size:11.5px;color:var(--muted)}
+.ph td:first-child{text-align:left;color:var(--muted)}
+.ph td{font-family:var(--f-mono)}
+.ph td:first-child{font-family:var(--f-body)}
+.repbtn{display:flex;align-items:center;justify-content:space-between;width:100%;padding:12px 14px;border-radius:var(--r);background:var(--accent);color:var(--on-accent);font-weight:700;font-size:14.5px}
+.rchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.rchips button{padding:6px 12px;border-radius:999px;border:1px solid var(--line);font-size:13px;background:var(--surface)}
+.rchips button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.rchips button:disabled{opacity:.4;cursor:default}
+.rphead{font-size:13px;color:var(--muted);margin:0 0 10px}
+.rphead b{color:var(--ink);font-size:16px}
+.repgrid{display:grid;gap:10px}
+.rp{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:grid;gap:8px}
+.rp h3{margin:0;font-size:15px}
+.rp .bigs{display:flex;flex-wrap:wrap;gap:6px 20px}
+.rp .bg{font-size:12px;color:var(--muted)}
+.rp .bg b{display:block;font-family:var(--f-mono);font-size:24px;color:var(--ink);font-weight:500;line-height:1.25}
+.rp .bg b small{font-size:12px;color:var(--muted);margin-left:2px;font-family:var(--f-body)}
+.rp ul{margin:0;padding-left:1.2em;font-size:13px;display:grid;gap:2px}
+.rp p{margin:0;font-size:13px}
+.rp .none{color:var(--muted)}
 .hintrow .ur{width:38px;height:34px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:17px;line-height:1;display:grid;place-items:center;flex:none}
 .hintrow .ur:disabled{opacity:.35;cursor:default}
 .hintrow .urs{display:flex;gap:6px;margin-left:auto}
@@ -282,6 +343,7 @@ table.heat{border-collapse:separate;border-spacing:2px;font-size:11px}
 
   <section id="v-time" hidden>
     <div class="daysum"><span id="sumL"></span><span id="sumR"></span></div>
+    <div id="copyRow"></div>
     <div class="tl" id="grid"></div>
   </section>
 
@@ -300,6 +362,13 @@ table.heat{border-collapse:separate;border-spacing:2px;font-size:11px}
       <button class="paintbtn" id="paintSleep">この睡眠を「時間」に塗る</button>
     </div>
 
+    <h2>服薬</h2>
+    <div class="card stack">
+      <div class="meds" id="medBox"><button class="medbtn" data-m="am"></button><button class="medbtn" data-m="pm"></button></div>
+      <div><div class="sub" style="margin-top:0">副作用（あてはまるものをタップ）</div><div class="tags" id="tagsSide"></div></div>
+      <div><label class="sub" for="medMemo" style="display:block;margin-top:0">服薬メモ</label><textarea class="short" id="medMemo" placeholder="例：19時の分を21時に飲んだ、量が変わった"></textarea></div>
+    </div>
+
     <h2>気分と集中</h2>
     <div class="card stack">
       <div><div class="lbl">気分<small>もう一度タップで取り消し</small></div><div class="seg s5" id="mood"></div></div>
@@ -308,7 +377,7 @@ table.heat{border-collapse:separate;border-spacing:2px;font-size:11px}
 
     <h2>体調</h2>
     <div class="card stack"><div class="stack" id="syms"></div>
-      <div><div class="sub">肌の状態・ケア（あてはまるものをタップ）</div><div class="tags" id="tagsSkin"></div>
+      <div><div class="sub">ニキビ・肌のケア（あてはまるものをタップ）</div><div class="tags" id="tagsSkin"></div>
       <div class="sub">からだ・こころ</div><div class="tags" id="tagsBody"></div></div></div>
 
     <h2>食べたもの</h2>
@@ -327,9 +396,19 @@ table.heat{border-collapse:separate;border-spacing:2px;font-size:11px}
 
     <h2>日記</h2>
     <textarea id="diary" placeholder="ひとことでOK。気になったこと、うまくいったこと"></textarea>
+
+    <h2>アチーブ</h2>
+    <div class="card">
+      <div class="tags" id="tagsAch"></div>
+      <div class="achother" id="achOtherRow" hidden>
+        <input type="text" id="achOther" placeholder="できたことを書く" maxlength="30">
+        <div class="rbsel" id="achRb"><span>表示</span><button data-rb="0">ノーマル</button><button class="rbb" data-rb="1">🌈 虹色</button></div>
+      </div>
+    </div>
   </section>
 
   <section id="v-review" hidden></section>
+  <section id="v-report" hidden></section>
 </main>
 
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="項目の編集">
@@ -355,10 +434,15 @@ const BASE_CATS=[
   {k:'outing',n:'おでかけ'},{k:'clinic',n:'通院'},{k:'exercise',n:'運動'},{k:'hobby',n:'趣味'},{k:'draw',n:'絵を描く'},{k:'read',n:'読書'},
   {k:'pa',n:'パ'},{k:'idle',n:'ダラダラ'},{k:'other',n:'その他'}];
 const STAMPS=[{k:'candy',e:'🍬',n:'軽い間食'},{k:'donut',e:'🍩',n:'多め間食'},{k:'coffee',e:'☕',n:'カフェイン'},{k:'wine',e:'🍷',n:'お酒'},
-  {k:'zzz',e:'😴',n:'眠い'},{k:'pc',e:'💻',n:'画面凝視'},{k:'slot',e:'🎰',n:'パチスロ'},{k:'call',e:'📞',n:'通話'}];
+  {k:'zzz',e:'😴',n:'眠い'},{k:'pc',e:'💻',n:'画面凝視'},{k:'slot',e:'🎰',n:'パチスロ'},{k:'call',e:'📞',n:'通話'},
+  {k:'med',e:'💊',n:'服薬'},{k:'water',e:'💧',n:'水分'}];
 const SMAP=Object.fromEntries(STAMPS.map(x=>[x.k,x]));
 const SKIN=['新入りニキビ','古参ニキビ','かゆみ','乾燥','コメド出現','ピーリング','パック'];
-const BODY=['肩こり','首痛','腰痛','筋肉痛','目の不調','耳が変','大鬱','ちょい鬱','やる気ゼロ','めちゃ元気'];
+const BODY=['肩こり','首痛','腰痛','筋肉痛','目の不調','耳が変','倦怠感','副作用','不正出血','大鬱','ちょい鬱','やる気ゼロ','めちゃ元気','嬉しい'];
+const SIDE=['眠気','だるさ','吐き気','頭痛','めまい','食欲が増えた','食欲がない','口の渇き','便秘・下痢','動悸','イライラ','ぼーっとする'];
+const ACH=['掃除','洗濯','皿洗い','料理','風呂入った','読書','大勝','学び','仕事一段落','友達できた','絵を描いた','絵が完成','読破','その他'];
+const RAINBOW=new Set(['絵が完成','読破']);
+const PERIOD='生理中';
 const stOf=x=>x?x.split(' ').filter(k=>SMAP[k]):[];
 let CATS=[],CMAP={},PAL=[];
 const NSW=12,LSC='log15:cats';
@@ -383,7 +467,7 @@ function saveCats(){try{localStorage.setItem(LSC,JSON.stringify(catCfg))}catch(e
 const kc=k=>{const c=CMAP[k];return c&&c.c!=null?`var(--sw${c.c})`:`var(--k-${k})`};
 const FOOD=['カフェイン','甘いもの','揚げ物・脂っこい','乳製品','アルコール','辛いもの','野菜しっかり','水分たっぷり','夜遅い食事','食事抜き'];
 const LIFE=['気圧・天気の崩れ','生理中','運動した','湯船に入った','夜ふかし','長時間の画面','ストレス大','騒音・人混み','パチ屋'];
-const SYMS=[{k:'skin',n:'肌荒れ',s:'肌'},{k:'head',n:'片頭痛・頭痛',s:'頭'},{k:'sleepy',n:'日中の眠気',s:'眠'}];
+const SYMS=[{k:'skin',n:'ニキビ',s:'ニ'},{k:'head',n:'片頭痛・頭痛',s:'頭'},{k:'sleepy',n:'日中の眠気',s:'眠'}];
 const LV=['なし','軽い','中','強い'];
 const MOODW=['最悪','低め','ふつう','良い','最高'];
 const FOCW=['無理','散漫','ふつう','良い','没頭'];
@@ -406,17 +490,21 @@ let cur=today(),view='cal',dayTab='time',sel='deep',anchor=null,anchorT=null;
 let pmode='act',stampSel='coffee',otherText='',lastPaint=null;
 let mon=cur.slice(0,7);
 
-function blank(date){return{date,slots:Array(96).fill(''),otext:Array(96).fill(''),stamps:Array(96).fill(''),bed:'',wake:'',sleep:null,mood:0,focus:0,sym:{skin:0,head:0,sleepy:0},tags:[],meals:{b:'',l:'',d:'',s:''},diary:'',updatedAt:0}}
+function blank(date){return{date,slots:Array(96).fill(''),otext:Array(96).fill(''),stamps:Array(96).fill(''),bed:'',wake:'',sleep:null,mood:0,focus:0,sym:{skin:0,head:0,sleepy:0},tags:[],meals:{b:'',l:'',d:'',s:''},diary:'',med:{am:'',pm:''},side:[],medMemo:'',ach:[],achOther:'',achOtherRb:false,updatedAt:0}}
 function norm(src,date){const s=src||{};const o=blank(date||s.date||'');
   for(const k of['bed','wake','sleep','mood','focus','diary','updatedAt'])if(s[k]!==undefined)o[k]=s[k];
   if(Array.isArray(s.slots))o.slots=o.slots.map((_,i)=>typeof s.slots[i]==='string'?s.slots[i]:'');
   if(Array.isArray(s.otext))o.otext=o.otext.map((_,i)=>typeof s.otext[i]==='string'?s.otext[i]:'');
   if(Array.isArray(s.stamps))o.stamps=o.stamps.map((_,i)=>typeof s.stamps[i]==='string'?s.stamps[i]:'');
   o.sym=Object.assign({skin:0,head:0,sleepy:0},s.sym||{});o.meals=Object.assign({b:'',l:'',d:'',s:''},s.meals||{});
-  o.tags=Array.isArray(s.tags)?s.tags.slice():[];return o}
+  o.tags=Array.isArray(s.tags)?s.tags.slice():[];
+  if(s.med&&typeof s.med==='object')o.med={am:typeof s.med.am==='string'?s.med.am:'',pm:typeof s.med.pm==='string'?s.med.pm:''};
+  o.side=Array.isArray(s.side)?s.side.filter(x=>typeof x==='string'):[];o.ach=Array.isArray(s.ach)?s.ach.filter(x=>typeof x==='string'):[];
+  if(typeof s.medMemo==='string')o.medMemo=s.medMemo;if(typeof s.achOther==='string')o.achOther=s.achOther;o.achOtherRb=!!s.achOtherRb;
+  return o}
 const peek=d=>days[d];
 const day=d=>days[d]||(days[d]=blank(d));
-const hasData=d=>!!d&&(d.slots.some(Boolean)||d.stamps.some(Boolean)||d.bed||d.wake||d.mood||d.focus||d.sleep!=null||d.sym.skin||d.sym.head||d.sym.sleepy||d.tags.length||d.diary||Object.values(d.meals).some(Boolean));
+const hasData=d=>!!d&&(d.slots.some(Boolean)||d.stamps.some(Boolean)||d.bed||d.wake||d.mood||d.focus||d.sleep!=null||d.sym.skin||d.sym.head||d.sym.sleepy||d.tags.length||d.diary||Object.values(d.meals).some(Boolean)||d.med.am||d.med.pm||d.side.length||d.medMemo||d.ach.length);
 
 /* sleep: manual > bed/wake > painted slots */
 function bwSleep(d){if(!d||!d.bed||!d.wake)return null;let x=hm(d.wake)-hm(d.bed);if(x<=0)x+=1440;return Math.round(x/15)/4}
@@ -425,6 +513,57 @@ function autoSleep(date){const t=peek(date),y=peek(addDays(date,-1));let c=0;
   if(y)for(let i=72;i<96;i++)if(y.slots[i]==='sleep')c++;
   return c?c/4:null}
 const sleepOf=date=>{const d=peek(date);if(d&&d.sleep!=null)return d.sleep;return bwSleep(d)??autoSleep(date)};
+const mdl=ds=>{const x=parse(ds);return `${x.getMonth()+1}/${x.getDate()}`};
+const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+
+/* meds */
+function medStart(){let m=null;for(const k in days){const d=days[k];if((d.med.am||d.med.pm)&&(!m||k<m))m=k}return m}
+function medMissed(ds,ms){if(!ms||ds<ms||ds>=today())return 0;const d=peek(ds);if(!hasData(d))return 0;return(d.med.am?0:1)+(d.med.pm?0:1)}
+const medTxt=v=>v?(v==='yes'?'✓':'✓ '+v):'—';
+const achRb=(d,a)=>RAINBOW.has(a)||(a==='その他'&&d.achOtherRb);
+const achLabel=(d,a)=>a==='その他'&&d.achOther?d.achOther:a;
+
+/* pressure (Open-Meteo) */
+const LSW='log15:weather';
+let wx={loc:null,hours:{},fetchedAt:0,err:''},wxBusy=false,geoRes=[];
+function loadWx(){try{const j=JSON.parse(localStorage.getItem(LSW)||'null');if(j&&typeof j==='object'){wx.loc=j.loc&&typeof j.loc.lat==='number'&&typeof j.loc.lon==='number'?j.loc:null;wx.hours=j.hours&&typeof j.hours==='object'?j.hours:{};wx.fetchedAt=+j.fetchedAt||0}}catch(e){}}
+function saveWx(){try{localStorage.setItem(LSW,JSON.stringify({loc:wx.loc,hours:wx.hours,fetchedAt:wx.fetchedAt}))}catch(e){}}
+const pAt=(ds,h)=>wx.hours[`${ds}T${pad(h)}`];
+function pDay(ds){const v=[];for(let h=0;h<24;h++){const x=pAt(ds,h);if(x!=null)v.push(x)}return v.length<12?null:{min:Math.min(...v),max:Math.max(...v)}}
+function pDrop(ds){/* largest fall within any 24h window ending on this day */
+  const prev=addDays(ds,-1),seq=[];for(let h=0;h<24;h++)seq.push(pAt(prev,h));for(let h=0;h<24;h++)seq.push(pAt(ds,h));
+  let best=null;for(let i=24;i<48;i++){const v=seq[i];if(v==null)continue;let mx=null;for(let j=i-24;j<i;j++){const u=seq[j];if(u!=null&&(mx==null||u>mx))mx=u}if(mx!=null&&(best==null||mx-v>best))best=mx-v}
+  return best==null?null:Math.max(0,Math.round(best*10)/10)}
+async function fetchWx(force){
+  if(!wx.loc||wxBusy||navigator.onLine===false)return;
+  if(!force&&Date.now()-wx.fetchedAt<3*3600e3)return;
+  wxBusy=true;
+  try{
+    const past=wx.fetchedAt?Math.min(92,Math.ceil((Date.now()-wx.fetchedAt)/864e5)+2):92;
+    const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${wx.loc.lat}&longitude=${wx.loc.lon}&hourly=pressure_msl&past_days=${past}&forecast_days=3&timezone=auto`);
+    if(!r.ok)throw 0;const j=await r.json();const t=j.hourly&&j.hourly.time,p=j.hourly&&j.hourly.pressure_msl;
+    if(!Array.isArray(t)||!Array.isArray(p))throw 0;
+    t.forEach((x,i)=>{if(typeof x==='string'&&typeof p[i]==='number')wx.hours[x.slice(0,13)]=Math.round(p[i]*10)/10});
+    const cut=addDays(today(),-400);for(const k in wx.hours)if(k.slice(0,10)<cut)delete wx.hours[k];
+    wx.fetchedAt=Date.now();wx.err='';saveWx();
+  }catch(e){wx.err='気圧を取得できませんでした。通信できるときに自動でもう一度試します。'}
+  finally{wxBusy=false;if(view==='cal'||view==='review'||view==='report')render()}
+}
+window.addEventListener('online',()=>fetchWx());
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')fetchWx()});
+
+/* menstrual cycle, from the 生理中 tag */
+function cycleInfo(){
+  const pd=Object.keys(days).filter(k=>days[k].tags.includes(PERIOD)).sort(),set=new Set(pd),starts=[],runs=[];
+  for(const k of pd){if(![1,2,3].some(n=>set.has(addDays(k,-n)))){starts.push(k);runs.push(1)}else runs[runs.length-1]++}
+  const gaps=[];for(let i=1;i<starts.length;i++){const g=Math.round((parse(starts[i])-parse(starts[i-1]))/864e5);if(g>=15&&g<=60)gaps.push(g)}
+  const rg=gaps.slice(-6),len=rg.length?Math.round(mean(rg)):null;
+  const plen=runs.length?Math.max(3,Math.min(8,Math.round(mean(runs.slice(-6))))):5;
+  const last=starts[starts.length-1]||null,next=last&&len?addDays(last,len):null;
+  return{set,starts,len,n:rg.length,plen,next,last};
+}
+function cycleDay(ds,ci){for(let i=ci.starts.length-1;i>=0;i--){const s0=ci.starts[i];if(s0<=ds){const n=Math.round((parse(ds)-parse(s0))/864e5)+1;return n<=60?n:null}}return null}
+function phaseOf(ds,ci){if(ci.set.has(ds))return'per';const ns=ci.starts.find(x=>x>ds);if(ns){const g=Math.round((parse(ns)-parse(ds))/864e5);if(g>=1&&g<=7)return'pre'}return ci.starts.length&&ds>=addDays(ci.starts[0],-7)?'mid':null}
 
 /* ---------- storage: this iPhone only ---------- */
 function loadLocal(){
@@ -442,7 +581,7 @@ window.addEventListener('pagehide',()=>{clearTimeout(lsT);writeLocal()});
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 
 /* ---------- backup ---------- */
-function backupJSON(){const o={};for(const k in days)if(hasData(days[k]))o[k]=days[k];return JSON.stringify({app:'log15',version:1,exportedAt:new Date().toISOString(),days:o,cats:catCfg})}
+function backupJSON(){const o={};for(const k in days)if(hasData(days[k]))o[k]=days[k];return JSON.stringify({app:'log15',version:1,exportedAt:new Date().toISOString(),days:o,cats:catCfg,weather:{loc:wx.loc,hours:wx.hours}})}
 async function exportBackup(){
   writeLocal();
   const name=`log15-backup-${today()}.json`;
@@ -465,6 +604,7 @@ function importBackup(file){
       for(const k in src){if(!/^\d{4}-\d{2}-\d{2}$/.test(k))continue;const inc=norm(src[k],k),cur0=days[k];
         if(!cur0||!hasData(cur0)||(inc.updatedAt||0)>=(cur0.updatedAt||0)){days[k]=inc;n++}}
       if(j.cats&&typeof j.cats==='object'){catCfg=cleanCats(j.cats);saveCats();applyCats()}
+      if(j.weather&&typeof j.weather==='object'){if(!wx.loc&&j.weather.loc&&typeof j.weather.loc.lat==='number')wx.loc=j.weather.loc;if(j.weather.hours&&typeof j.weather.hours==='object')for(const k in j.weather.hours)if(wx.hours[k]==null&&typeof j.weather.hours[k]==='number')wx.hours[k]=j.weather.hours[k];saveWx()}
       writeLocal();render();msg(`${n}日分の記録を読み込みました。`);
     }catch(e){msg('読み込めません：15分ログのバックアップファイル（.json）を選んでください。')}
   };
@@ -481,16 +621,17 @@ function renderHeader(){
     b=`<button class="nav" data-act="mprev" aria-label="前の月">‹</button><div class="ttl"><span class="d-main">${y}年${m}月</span></div><button class="nav" data-act="mnext" aria-label="次の月">›</button><button class="pill" data-act="today">今日</button>`}
   else if(view==='day'){
     b=`<button class="back" data-act="back">‹ 月</button><button class="nav" data-act="dprev" aria-label="前の日">‹</button><div class="ttl"><span class="d-main">${dateLabel(cur)}</span><span class="d-sub">${relLabel(cur)}</span></div><button class="nav" data-act="dnext" aria-label="次の日">›</button>`}
+  else if(view==='report'){b=`<button class="back" data-act="rback">‹ 振り返り</button><div class="ttl"><span class="d-main">通院用まとめ</span></div><span style="width:72px"></span>`}
   else{const d=parse(cur);b=`<div class="ttl"><span class="d-main">振り返り</span><span class="d-sub">${d.getMonth()+1}/${d.getDate()}までの記録</span></div>`}
   $('#bar1').innerHTML=b;
   const tabs=view==='day'?[['time','時間'],['cond','調子']]:[['cal','カレンダー'],['review','振り返り']];
-  const act=view==='day'?dayTab:view;
+  const act=view==='day'?dayTab:view==='report'?'review':view;
   $('#tabs').innerHTML=tabs.map(([k,n])=>`<button role="tab" data-tab="${k}" aria-selected="${k===act}">${n}</button>`).join('');
-  $('#v-cal').hidden=view!=='cal';$('#v-review').hidden=view!=='review';
+  $('#v-cal').hidden=view!=='cal';$('#v-review').hidden=view!=='review';$('#v-report').hidden=view!=='report';
   $('#v-time').hidden=!(view==='day'&&dayTab==='time');$('#v-cond').hidden=!(view==='day'&&dayTab==='cond');
   const pal=view==='day'&&dayTab==='time';$('#palette').hidden=!pal;document.body.classList.toggle('has-pal',pal);
 }
-function render(){renderHeader();if(view==='cal')renderCal();else if(view==='review')renderReview();else if(dayTab==='time')renderTime();else renderCond()}
+function render(){renderHeader();if(view==='cal')renderCal();else if(view==='review')renderReview();else if(view==='report')renderReport();else if(dayTab==='time')renderTime();else renderCond()}
 function openDay(ds,tabName){cur=ds;view='day';if(tabName)dayTab=tabName;anchor=null;savePrefs();window.scrollTo({top:0});render();if(dayTab==='time')scrollToNow()}
 
 $('#hdr').addEventListener('click',e=>{
@@ -499,6 +640,7 @@ $('#hdr').addEventListener('click',e=>{
   if(t){if(t==='time'||t==='cond'){dayTab=t;anchor=null;savePrefs();window.scrollTo({top:0});render();if(t==='time')scrollToNow()}else{view=t;window.scrollTo({top:0});render()}return}
   if(a==='mprev'||a==='mnext'){const[y,m]=mon.split('-').map(Number);const d=new Date(y,m-1+(a==='mnext'?1:-1),1);mon=ymd(d).slice(0,7);renderCal()}
   else if(a==='today'){cur=today();mon=cur.slice(0,7);render()}
+  else if(a==='rback'){view='review';window.scrollTo({top:0});render()}
   else if(a==='back'){view='cal';mon=cur.slice(0,7);anchor=null;window.scrollTo({top:0});render()}
   else if(a==='dprev'||a==='dnext'){cur=addDays(cur,a==='dnext'?1:-1);anchor=null;render();if(dayTab==='time')scrollToNow()}
 });
@@ -516,8 +658,14 @@ function renderCal(){
   let h=`<div class="mstats">
     <div class="ms"><small>平均睡眠</small><b>${as}</b><span>h</span></div>
     <div class="ms"><small>頭痛の日</small><b>${cnt('head')}</b><span>日</span></div>
-    <div class="ms"><small>肌荒れの日</small><b>${cnt('skin')}</b><span>日</span></div>
+    <div class="ms"><small>ニキビの日</small><b>${cnt('skin')}</b><span>日</span></div>
     <div class="ms"><small>眠気の日</small><b>${cnt('sleepy')}</b><span>日</span></div></div>`;
+  const ci=cycleInfo(),ms0=medStart();
+  const warn=[t,addDays(t,1)].map(x=>({x,v:pDrop(x)})).filter(o=>o.v!=null&&o.v>=5);
+  if(warn.length){const o=warn.reduce((a,b)=>b.v>a.v?b:a);h+=`<div class="alert">${o.x===t?'今日':'明日'}は気圧が大きく下がる予報です（24時間で −${Math.round(o.v)}hPa）。頭痛が出やすいので、薬や予定の準備を。</div>`}
+  if(ci.next)h+=`<div class="cyc">${ci.next<t?`生理の予定日（<b>${mdl(ci.next)}</b>ごろ）を過ぎています`:`次の生理は <b>${mdl(ci.next)}</b> ごろ`}（平均周期 ${ci.len}日・${ci.n}回分）</div>`;
+  const pred=new Set();if(ci.next)for(let i=0;i<ci.plen;i++){const x=addDays(ci.next,i);if(x>=t&&!ci.set.has(x))pred.add(x)}
+  const missM=mdays.reduce((a,ds)=>a+medMissed(ds,ms0),0);
   h+=`<div class="cal"><div class="wk head">${[...DOW].map(w=>`<div>${w}</div>`).join('')}</div>`;
   const lead=first.getDay(),cells=Math.ceil((lead+last)/7)*7;
   for(let i=0;i<cells;i++){
@@ -526,16 +674,20 @@ function renderCal(){
     if(dn<1||dn>last)h+=`<div class="dc out"></div>`;
     else{
       const ds=`${mon}-${pad(dn)}`,d=peek(ds),sl=sleepOf(ds),w=i%7;
-      const cls=['dc',w===0?'sun':w===6?'sat':'',ds===t?'today':'',ds===cur?'sel':''].join(' ');
+      const cls=['dc',w===0?'sun':w===6?'sat':'',ds===t?'today':'',ds===cur?'sel':'',ci.set.has(ds)?'per':'',pred.has(ds)?'pred':''].join(' ');
       let inner=`<span class="dn">${dn}</span>`;
       if(sl!=null)inner+=`<span class="dsl">${sl.toFixed(sl%1?1:0)}h</span>`;
-      if(d){const s=SYMS.filter(x=>d.sym[x.k]>0);if(s.length)inner+=`<span class="sy">${s.map(x=>`<i>${x.s}</i>`).join('')}</span>`;
+      const mm=medMissed(ds,ms0),pdv=pDrop(ds);
+      if(pdv!=null&&pdv>=5)inner+=`<span class="pdn" aria-label="気圧低下">↓</span>`;
+      if(d&&d.ach.length)inner+=`<span class="ach${d.ach.some(a=>achRb(d,a))?' rb':''}">★</span>`;
+      if(d){const s=SYMS.filter(x=>d.sym[x.k]>0);if(s.length||mm)inner+=`<span class="sy">${s.map(x=>`<i>${x.s}</i>`).join('')}${mm?'<i class="mmk">薬</i>':''}</span>`;
         if(d.mood)inner+=`<span class="mb" style="background:color-mix(in srgb,var(--good) ${d.mood*18}%,var(--line))"></span>`}
       h+=`<button class="${cls}" data-d="${ds}" aria-label="${dateLabel(ds)}">${inner}</button>`;
     }
     if(i%7===6)h+=`</div>`;
   }
-  h+=`</div><div class="legend"><span>数字＝睡眠時間</span><span><i>頭</i>頭痛 <i>肌</i>肌荒れ <i>眠</i>眠気</span><span>下の線＝気分（濃いほど良い）</span></div>`;
+  h+=`</div><div class="legend"><span>数字＝睡眠時間</span><span><i>頭</i>頭痛 <i>ニ</i>ニキビ <i>眠</i>眠気 <i class="mmk">薬</i>飲み忘れ</span><span>★アチーブ（<span class="rbs">★</span>虹色）</span><span>↓気圧低下</span><span><span class="per0"></span>生理 <span class="pred0"></span>予定</span><span>下の線＝気分</span></div>`;
+  if(missM)h+=`<p class="cyc" style="margin:6px 0 0">この月の飲み忘れ：<b>${missM}回</b></p>`;
   h+=summaryCard(cur);
   const nrec=Object.values(days).filter(hasData).length;
   if(nrec>=7&&Date.now()-lastBackup>30*864e5)h+=`<button class="bnote" data-act2="backup">${lastBackup?'前回のバックアップから30日以上たっています':'バックアップがまだありません'}。振り返り › データ から書き出せます。</button>`;
@@ -553,7 +705,13 @@ function summaryCard(ds){
     const s=SYMS.filter(x=>d.sym[x.k]>0);if(s.length)rows.push(['体調',s.map(x=>`${x.n}（${LV[d.sym[x.k]]}）`).join('、')]);
     const meals=['b','l','d','s'].map((k,i)=>d.meals[k]?`${'朝昼夜間'[i]}：${esc(d.meals[k])}`:'').filter(Boolean);
     if(meals.length)rows.push(['食事',meals.join(' / ')]);
+    const ci=cycleInfo(),cd=cycleDay(ds,ci);if(cd)rows.push(['周期',`${cd}日目${ci.set.has(ds)?'（生理中）':''}`]);
+    if(d.med.am||d.med.pm||medMissed(ds,medStart()))rows.push(['服薬',`朝 ${medTxt(d.med.am)} ・ 夜 ${medTxt(d.med.pm)}`]);
+    if(d.side.length)rows.push(['副作用',d.side.map(esc).join('、')]);
+    if(d.medMemo)rows.push(['服薬メモ',esc(d.medMemo)]);
     if(d.tags.length)rows.push(['タグ',d.tags.map(esc).join('、')]);
+    if(d.ach.length)rows.push(['アチーブ',d.ach.map(a=>(achRb(d,a)?'🌈':'')+esc(achLabel(d,a))).join('、')]);
+    const pdd=pDay(ds),pdv=pDrop(ds);if(pdd)rows.push(['気圧',`${Math.round(pdd.min)}〜${Math.round(pdd.max)}hPa${pdv!=null?` ・ 24時間の最大低下 −${Math.round(pdv)}hPa`:''}`]);
     const sc={};d.stamps.forEach(x=>stOf(x).forEach(k=>sc[k]=(sc[k]||0)+1));
     const sl2=STAMPS.filter(x=>sc[x.k]);if(sl2.length)rows.push(['スタンプ',sl2.map(x=>`${x.e}×${sc[x.k]}`).join('　')]);
     if(rows.length)h+=`<dl class="kv">${rows.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`;
@@ -589,6 +747,8 @@ function renderTimeGrid(){
     h+=`<button class="${cls}" data-i="${i}"${c?` style="--cc:${kc(k)}"`:''} aria-label="${hr}時${q*15}分 ${c?nm:'未記録'}${st.length?' '+st.map(x=>SMAP[x].n).join('、'):''}"><span class="t">${q===0?pad(hr)+':00':':'+pad(q*15)}</span><span class="blk">${lab}</span></button>`;
   }
   $('#grid').innerHTML=h;
+  const pv=peek(addDays(cur,-1));
+  $('#copyRow').innerHTML=pv&&pv.slots.some(Boolean)&&d.slots.some((x,i)=>!x&&pv.slots[i])?`<button class="copybtn" id="copyPrev">⧉ 前日の記録で、空いている枠を埋める</button>`:'';
   const n=d.slots.filter(Boolean).length;
   $('#sumL').innerHTML=`記録 <b class="mono">${fmtH(n/4)}</b> / 24h`;
   const deep=d.slots.filter(s=>s==='deep').length/4;
@@ -648,6 +808,11 @@ function scrollToNow(){
   });
 }
 $('#grid').addEventListener('click',e=>{const b=e.target.closest('.sl');if(b)tapSlot(+b.dataset.i)});
+$('#copyRow').addEventListener('click',e=>{
+  if(!e.target.closest('#copyPrev'))return;const pv=peek(addDays(cur,-1));if(!pv)return;
+  pushUndo();const d=day(cur);let n=0;for(let i=0;i<96;i++)if(!d.slots[i]&&pv.slots[i]){d.slots[i]=pv.slots[i];d.otext[i]=pv.otext[i];n++}
+  anchor=null;change(cur);renderTime();$('#hint').textContent=`前日から ${fmtH(n/4)} 分をコピーしました。↶で元に戻せます`;
+});
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if(b.dataset.edit){openEditor();return}if(b.dataset.s){stampSel=b.dataset.s}else{sel=b.dataset.k;if(sel!=='other')lastPaint=null}anchor=null;savePrefs();renderTime()});
 document.querySelector('.mode').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;pmode=b.dataset.mode;anchor=null;savePrefs();renderTime()});
 $('#otherText').addEventListener('focus',()=>{otherUndo=false});
@@ -726,6 +891,15 @@ function buildCond(){
   $('#syms').innerHTML=SYMS.map(s=>`<div><div class="lbl">${s.n}</div><div class="seg s4 sym" data-s="${s.k}">${LV.map((w,i)=>`<button data-v="${i}" style="--lv:${i}">${w}</button>`).join('')}</div></div>`).join('');
   const tags=(id,list)=>{$(id).innerHTML=list.map(t=>`<button class="tag" data-t="${esc(t)}">${esc(t)}</button>`).join('')};
   tags('#tagsFood',FOOD);tags('#tagsLife',LIFE);tags('#tagsSkin',SKIN);tags('#tagsBody',BODY);
+  $('#tagsSide').innerHTML=SIDE.map(t=>`<button class="tag" data-x="${esc(t)}">${esc(t)}</button>`).join('');
+  $('#tagsAch').innerHTML=ACH.map(t=>`<button class="tag" data-a="${esc(t)}">${esc(t)}</button>`).join('');
+  $('#medBox').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const d=day(cur),m=b.dataset.m;
+    if(d.med[m])d.med[m]='';else{const n=new Date();d.med[m]=cur===today()?pad(n.getHours())+':'+pad(n.getMinutes()):'yes'}change(cur);renderCond()});
+  $('#tagsSide').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;const d=day(cur),t=b.dataset.x,i=d.side.indexOf(t);i<0?d.side.push(t):d.side.splice(i,1);change(cur);renderCond()});
+  $('#medMemo').addEventListener('input',e=>{day(cur).medMemo=e.target.value;change(cur)});
+  $('#tagsAch').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const d=day(cur),t=b.dataset.a,i=d.ach.indexOf(t);i<0?d.ach.push(t):d.ach.splice(i,1);change(cur);renderCond();if(t==='その他'&&i<0)$('#achOther').focus()});
+  $('#achOther').addEventListener('input',e=>{const d=day(cur);d.achOther=e.target.value;change(cur);const c=document.querySelector('#tagsAch [data-a="その他"]');if(c)c.textContent=achLabel(d,'その他')});
+  $('#achRb').addEventListener('click',e=>{const b=e.target.closest('[data-rb]');if(!b)return;day(cur).achOtherRb=b.dataset.rb==='1';change(cur);renderCond()});
 
   for(const k of['bed','wake']){const el=$('#'+k);const f=()=>{const d=day(cur);if(d[k]===el.value)return;d[k]=el.value;change(cur);renderCond()};el.addEventListener('change',f);el.addEventListener('blur',f)}
   $('#slMinus').onclick=()=>bumpSleep(-.5);$('#slPlus').onclick=()=>bumpSleep(.5);
@@ -761,7 +935,14 @@ function renderCond(){
   const mark=(id,v)=>$(id).querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.v===v));
   mark('#mood',d.mood);mark('#focus',d.focus);
   document.querySelectorAll('#syms .seg').forEach(s=>s.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.v===d.sym[s.dataset.s]&&d.sym[s.dataset.s]>0)));
-  document.querySelectorAll('.tag').forEach(b=>b.classList.toggle('on',d.tags.includes(b.dataset.t)));
+  document.querySelectorAll('.tag[data-t]').forEach(b=>b.classList.toggle('on',d.tags.includes(b.dataset.t)));
+  document.querySelectorAll('#medBox [data-m]').forEach(b=>{const m=b.dataset.m,v=d.med[m];b.classList.toggle('on',!!v);b.setAttribute('aria-pressed',!!v);
+    b.innerHTML=`<span class="mt">${m==='am'?'7:00':'19:00'}</span><b>${m==='am'?'朝の薬':'夜の薬'}</b><span class="mx">${v?(v==='yes'?'✓ 飲んだ':`✓ ${v}に記録`):'タップで記録'}</span>`});
+  document.querySelectorAll('#tagsSide [data-x]').forEach(b=>b.classList.toggle('on',d.side.includes(b.dataset.x)));
+  setV($('#medMemo'),d.medMemo);
+  document.querySelectorAll('#tagsAch [data-a]').forEach(b=>{const a=b.dataset.a,on=d.ach.includes(a);b.classList.toggle('on',on);b.classList.toggle('rb',on&&achRb(d,a));b.textContent=on?achLabel(d,a):a});
+  $('#achOtherRow').hidden=!d.ach.includes('その他');setV($('#achOther'),d.achOther);
+  $('#achRb').querySelectorAll('[data-rb]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.rb==='1')===d.achOtherRb));
   for(const m of['b','l','d','s'])setV($('#m-'+m),d.meals[m]);
   setV($('#diary'),d.diary);
 }
@@ -773,7 +954,8 @@ function renderReview(){
   const vals=(ds,f)=>ds.map(f).filter(v=>v!=null&&v!==0);
   const sl=avg(vals(d7,sleepOf)),mo=avg(vals(d7,x=>peek(x)?.mood||null)),fo=avg(vals(d7,x=>peek(x)?.focus||null));
   const f1=v=>v==null?'–':v.toFixed(1);
-  let h=`<h2>直近7日の平均</h2><div class="kpis">
+  let h=`<button class="repbtn" id="openRep"><span>通院用まとめを開く</span><span>›</span></button>
+  <h2>直近7日の平均</h2><div class="kpis">
     <div class="kpi"><small>睡眠</small><b>${f1(sl)}</b><span>h</span></div>
     <div class="kpi"><small>気分</small><b>${f1(mo)}</b><span>/5</span></div>
     <div class="kpi"><small>集中</small><b>${f1(fo)}</b><span>/5</span></div></div>`;
@@ -796,16 +978,41 @@ function renderReview(){
     {n:'睡眠',f:ds=>sleepOf(ds),fmt:v=>v.toFixed(v%1?1:0),col:v=>v<6?`color-mix(in srgb,var(--bad) 55%,var(--surface2))`:v<7?`color-mix(in srgb,var(--warn) 50%,var(--surface2))`:`color-mix(in srgb,var(--good) 55%,var(--surface2))`},
     {n:'気分',f:ds=>peek(ds)?.mood||null,fmt:v=>v,col:v=>`color-mix(in srgb,var(--good) ${v*14}%,var(--surface2))`},
     {n:'集中',f:ds=>peek(ds)?.focus||null,fmt:v=>v,col:v=>`color-mix(in srgb,var(--good) ${v*14}%,var(--surface2))`},
-    ...SYMS.map(s=>({n:s.n.replace('・頭痛',''),f:ds=>hasData(peek(ds))?peek(ds).sym[s.k]:null,fmt:v=>v||'',col:v=>v?`color-mix(in srgb,var(--bad) ${v*24}%,var(--surface2))`:''}))
+    ...SYMS.map(s=>({n:s.n.replace('・頭痛',''),f:ds=>hasData(peek(ds))?peek(ds).sym[s.k]:null,fmt:v=>v||'',col:v=>v?`color-mix(in srgb,var(--bad) ${v*24}%,var(--surface2))`:''})),
+    ...(wx.loc?[{n:'気圧↓',f:ds=>pDrop(ds),fmt:v=>Math.round(v),col:v=>v>=5?`color-mix(in srgb,var(--sat) ${Math.min(70,v*7)}%,var(--surface2))`:''}]:[])
   ];
   h+=`<h2>コンディション（14日）</h2><div class="heatwrap"><table class="heat"><tr><th class="rl"></th>${d14.map(ds=>{const x=parse(ds);return `<th>${x.getDate()}<br>${DOW[x.getDay()]}</th>`}).join('')}</tr>`;
   for(const r of rows){h+=`<tr><th class="rl">${r.n}</th>`+d14.map(ds=>{const v=r.f(ds);return v==null?`<td class="na">·</td>`:`<td style="background:${r.col(v)}">${r.fmt(v)}</td>`}).join('')+`</tr>`}
   h+=`</table></div>`;
+  const ci=cycleInfo();
+  if(ci.starts.length){
+    const recd=Object.keys(days).filter(k=>hasData(days[k]));const grp={per:[],pre:[],mid:[]};for(const k of recd){const ph=phaseOf(k,ci);if(ph)grp[ph].push(k)}
+    const cell=(ks,f)=>ks.length<2?'–':f(ks);
+    const prow=(lab,f)=>`<tr><td>${lab}</td>${['per','pre','mid'].map(g=>`<td>${cell(grp[g],f)}</td>`).join('')}</tr>`;
+    const pct=(ks,fn)=>Math.round(ks.filter(fn).length/ks.length*100)+'%';
+    h+=`<h2>生理周期と体調</h2><p class="cyc" style="margin:0 0 8px">${ci.len?`平均周期 <b>${ci.len}日</b>（${ci.n}回分）${ci.next?` ・ 次は <b>${mdl(ci.next)}</b> ごろ`:''}`:'周期の予測には、生理の記録があと1回分必要です'}。「調子」の生活・環境で「生理中」をタップした日から計算しています。</p>
+    <div class="phw"><table class="ph"><tr><th></th><th>生理中<br>${grp.per.length}日</th><th>生理前7日<br>${grp.pre.length}日</th><th>それ以外<br>${grp.mid.length}日</th></tr>
+    ${prow('ニキビ（平均）',ks=>mean(ks.map(k=>days[k].sym.skin)).toFixed(1))}
+    ${prow('頭痛のあった日',ks=>pct(ks,k=>days[k].sym.head>0))}
+    ${prow('日中の眠気',ks=>pct(ks,k=>days[k].sym.sleepy>0))}
+    ${prow('気分（平均）',ks=>{const v=ks.map(k=>days[k].mood).filter(Boolean);return v.length?mean(v).toFixed(1):'–'})}
+    ${prow('不正出血の日',ks=>ks.filter(k=>days[k].tags.includes('不正出血')).length+'日')}
+    </table></div>`;
+  }
   const ins=insights();
   h+=`<h2>気づき</h2>`;
   h+=ins.length?`<ul class="ins">${ins.map(i=>`<li class="${i.pos?'pos':''}">${i.t}</li>`).join('')}</ul>`
     :`<div class="empty">体調・睡眠・食事タグを数日つけると、ここに「片頭痛の日は睡眠が短い」「カフェインの日は眠気が強い」のような傾向が出てきます。目安は1〜2週間です。</div>`;
-  h+=`<p class="fine">記録から見えた傾向で、原因の断定ではありません。片頭痛や肌荒れが続くときは医療機関にも相談してください。</p>`;
+  h+=`<p class="fine">記録から見えた傾向で、原因の断定ではありません。片頭痛やニキビが続くときは医療機関にも相談してください。</p>`;
+  const fa=wx.fetchedAt?new Date(wx.fetchedAt):null;
+  h+=`<h2>気圧の自動記録</h2><div class="card stack wxset">
+    <p>${wx.loc?`地域：<b>${esc(wx.loc.name)}</b>${fa?` ・ 最終取得 ${fa.getMonth()+1}/${fa.getDate()} ${pad(fa.getHours())}:${pad(fa.getMinutes())}`:''}`:'地域を設定すると、通信できるときに気圧を自動で記録します。頭痛との関係や、気圧が大きく下がる日の予報がカレンダーに出ます。'}</p>
+    ${wx.err?`<p style="color:var(--warn)">${wx.err}</p>`:''}
+    <div class="row2"><input type="text" id="wxQ" placeholder="市区町村名（例：横浜、札幌）" maxlength="40"><button class="btn" id="wxSearch">検索</button></div>
+    <div class="wxres" id="wxRes"></div>
+    <div class="btns"><button class="btn ghost" id="wxHere">現在地を使う</button>${wx.loc?'<button class="btn ghost" id="wxOff">設定を解除</button>':'<span></span>'}</div>
+    <p id="wxMsg" aria-live="polite"></p>
+    <p class="fine" style="margin:0">設定した地域のおおよその位置だけを気象サービス Open-Meteo に送ります。記録の内容は送りません。気圧データ：Open-Meteo.com</p></div>`;
   const lb=lastBackup?new Date(lastBackup):null;
   h+=`<h2>データ</h2><div class="card stack data">
     <p>記録はこのiPhoneの中だけに保存されています。アプリを削除したり機種変更したりすると消えるので、月に1回ほど書き出して「ファイル」アプリやiCloud Driveに保存してください。</p>
@@ -829,7 +1036,7 @@ function insights(){
       if(fy!=null&&fn!=null&&fn-fy>=.6)out.push({w:fn-fy,t:`${s.n}があった日は集中が平均 ${f1(fy)}（ない日 ${f1(fn)}）。`});}
   }
   const feats=[...FOOD,...LIFE].map(t=>({n:`「${t}」`,on:d=>d.tags.includes(t)}))
-    .concat(STAMPS.filter(x=>x.k!=='zzz').map(x=>({n:`${x.e}（${x.n}）`,on:d=>d.stamps.some(y=>stOf(y).includes(x.k))})));
+    .concat(STAMPS.filter(x=>x.k!=='zzz'&&x.k!=='med').map(x=>({n:`${x.e}（${x.n}）`,on:d=>d.stamps.some(y=>stOf(y).includes(x.k))})));
   for(const f of feats)for(const s of SYMS){
     const tagOn=k=>{const src=s.k==='skin'?peek(addDays(k,-1)):days[k];return src?f.on(src):null};
     const base=all.filter(k=>tagOn(k)!==null);
@@ -853,17 +1060,89 @@ function insights(){
   }
   const zz=all.filter(k=>days[k].stamps.some(y=>stOf(y).includes('zzz'))&&sleepOf(k)!=null),nz=all.filter(k=>days[k].slots.some(Boolean)&&!days[k].stamps.some(y=>stOf(y).includes('zzz'))&&sleepOf(k)!=null);
   if(zz.length>=2&&nz.length>=2){const a=avg(zz.map(sleepOf)),b=avg(nz.map(sleepOf));if(b-a>=.5)out.push({w:b-a,t:`😴を押した日の前夜の睡眠は平均 ${f1(a)}h、押さなかった日は ${f1(b)}h。`})}
+  {const ks=all.filter(k=>pDrop(k)!=null),hy=ks.filter(k=>days[k].sym.head>0),hn=ks.filter(k=>!days[k].sym.head);
+   if(hy.length>=2&&hn.length>=2){const a=mean(hy.map(pDrop)),b=mean(hn.map(pDrop));if(a-b>=1.5)out.push({w:(a-b)/2,t:`頭痛があった日の気圧の低下は平均 −${a.toFixed(1)}hPa、なかった日は −${b.toFixed(1)}hPa。気圧が大きく下がる日は早めに対策を。`})}}
   return out.sort((x,y)=>y.w-x.w).slice(0,6);
 }
+async function wxSearch(){
+  const q=$('#wxQ').value.trim(),msg=$('#wxMsg');if(!q){msg.textContent='市区町村名を入力してください。';return}
+  if(navigator.onLine===false){msg.textContent='オフラインです。通信できるときに検索してください。';return}
+  msg.textContent='検索中…';
+  try{const r=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=ja&format=json`);if(!r.ok)throw 0;const j=await r.json();
+    geoRes=(j.results||[]).map(x=>({name:[x.name,x.admin1].filter(Boolean).join('・'),lat:Math.round(x.latitude*100)/100,lon:Math.round(x.longitude*100)/100,country:x.country||''}));
+    $('#wxRes').innerHTML=geoRes.map((x,i)=>`<button data-geo="${i}">${esc(x.name)}${x.country?`（${esc(x.country)}）`:''}</button>`).join('');
+    msg.textContent=geoRes.length?'あてはまる地域をタップしてください。':'見つかりませんでした。別の書き方（ローマ字など）か「現在地を使う」を試してください。';
+  }catch(e){msg.textContent='検索できませんでした。通信状態を確認してください。'}
+}
+function setWxLoc(loc){wx.loc=loc;wx.hours={};wx.fetchedAt=0;wx.err='';saveWx();geoRes=[];renderReview();$('#wxMsg').textContent='設定しました。気圧を取得しています…';fetchWx(true)}
+$('#v-review').addEventListener('keydown',e=>{if(e.target.id==='wxQ'&&e.key==='Enter'){e.preventDefault();wxSearch()}});
 $('#v-review').addEventListener('click',e=>{
+  if(e.target.closest('#openRep')){view='report';window.scrollTo({top:0});render();return}
+  if(e.target.closest('#wxSearch')){wxSearch();return}
+  const g=e.target.closest('[data-geo]');if(g){const x=geoRes[+g.dataset.geo];if(x)setWxLoc({name:x.name,lat:x.lat,lon:x.lon});return}
+  if(e.target.closest('#wxOff')){wx.loc=null;wx.err='';saveWx();renderReview();return}
+  if(e.target.closest('#wxHere')){const msg=$('#wxMsg');if(!navigator.geolocation){msg.textContent='この端末では現在地を使えません。';return}
+    msg.textContent='現在地を確認しています…';
+    navigator.geolocation.getCurrentPosition(p=>setWxLoc({name:'現在地付近',lat:Math.round(p.coords.latitude*100)/100,lon:Math.round(p.coords.longitude*100)/100}),
+      ()=>{msg.textContent='現在地を取得できませんでした。設定アプリで位置情報を許可するか、市区町村名で検索してください。'},{timeout:15000,maximumAge:3600e3});return}
   if(e.target.closest('#expBtn')){exportBackup();return}
   if(e.target.closest('#impBtn')){$('#impFile').click();return}
   const b=e.target.closest('[data-go]');if(b)openDay(b.dataset.go,'time')});
 $('#v-review').addEventListener('change',e=>{if(e.target.id==='impFile'&&e.target.files[0]){importBackup(e.target.files[0]);e.target.value=''}});
 
+/* ---------- report for the clinic ---------- */
+let repRange=null;
+function lastClinic(){const t=today();let b=null;for(const k in days)if(k<t&&days[k].slots.includes('clinic')&&(!b||k>b))b=k;return b}
+function renderReport(){
+  const t=today(),lc=lastClinic();if(!repRange||(repRange==='clinic'&&!lc))repRange=lc?'clinic':'30';
+  const from=repRange==='clinic'?lc:addDays(t,-(+repRange)+1);
+  const ds=[];for(let x=from;x<=t;x=addDays(x,1))ds.push(x);
+  const rec=ds.filter(k=>hasData(peek(k))),D=k=>days[k];
+  const cnt=(ks,f)=>ks.filter(f).length;
+  const tally=(ks,get)=>{const c={};ks.forEach(k=>get(D(k)).forEach(x=>c[x]=(c[x]||0)+1));return Object.entries(c).sort((a,b)=>b[1]-a[1])};
+  const big=(lab,v,u)=>`<div class="bg">${lab}<b>${v}<small>${u||''}</small></b></div>`;
+  const list=(arr,none)=>arr.length?`<ul>${arr.join('')}</ul>`:`<p class="none">${none}</p>`;
+  let h=`<div class="rchips">${[['clinic','前回の通院から'],['30','30日'],['60','60日'],['90','90日']].map(([k,n])=>`<button data-rr="${k}" aria-pressed="${repRange===k}" ${k==='clinic'&&!lc?'disabled':''}>${n}</button>`).join('')}</div>`;
+  h+=`<p class="rphead"><b>${mdl(from)} 〜 ${mdl(t)}</b>（${ds.length}日間・記録 ${rec.length}日）${repRange==='clinic'?' ・ 前回の通院：'+mdl(lc):''}</p>`;
+  if(!rec.length){$('#v-report').innerHTML=h+`<div class="empty">この期間の記録がありません。</div>`;return}
+  const hd=rec.filter(k=>D(k).sym.head>0);
+  const hp=hd.filter(k=>pDrop(k)!=null);
+  h+=`<div class="repgrid"><section class="rp"><h3>片頭痛・頭痛</h3><div class="bigs">${big('あった日',hd.length,'日')}${big('強い',cnt(hd,k=>D(k).sym.head===3),'日')}${big('中',cnt(hd,k=>D(k).sym.head===2),'日')}${big('軽い',cnt(hd,k=>D(k).sym.head===1),'日')}</div>
+    ${hp.length?`<p>頭痛の日のうち、気圧が5hPa以上下がった日：${cnt(hp,k=>pDrop(k)>=5)} / ${hp.length}日</p>`:''}</section>`;
+  const sk=tally(rec,d=>d.tags.filter(x=>SKIN.includes(x)));
+  h+=`<section class="rp"><h3>ニキビ・肌</h3><div class="bigs">${big('平均（0〜3）',mean(rec.map(k=>D(k).sym.skin)).toFixed(1))}${big('中以上の日',cnt(rec,k=>D(k).sym.skin>=2),'日')}</div>
+    ${sk.length?`<p>${sk.map(([k,n])=>`${esc(k)} ${n}日`).join('、')}</p>`:''}</section>`;
+  h+=`<section class="rp"><h3>日中の眠気</h3><div class="bigs">${big('あった日',cnt(rec,k=>D(k).sym.sleepy>0),'日')}${big('強い',cnt(rec,k=>D(k).sym.sleepy===3),'日')}</div></section>`;
+  const ms=medStart(),md=rec.filter(k=>ms&&k>=ms&&k<t);
+  const miss=md.filter(k=>!D(k).med.am||!D(k).med.pm).map(k=>`<li>${mdl(k)}（${DOW[parse(k).getDay()]}）${!D(k).med.am?'朝':''}${!D(k).med.am&&!D(k).med.pm?'・':''}${!D(k).med.pm?'夜':''}</li>`);
+  const se=tally(rec,d=>d.side),memos=rec.filter(k=>D(k).medMemo).map(k=>`<li>${mdl(k)}：${esc(D(k).medMemo)}</li>`);
+  h+=`<section class="rp"><h3>服薬</h3>${md.length?`<div class="bigs">${big('朝 飲めた',`${cnt(md,k=>D(k).med.am)}/${md.length}`,'日')}${big('夜 飲めた',`${cnt(md,k=>D(k).med.pm)}/${md.length}`,'日')}</div>
+    <p>飲み忘れ</p>${list(miss,'飲み忘れはありません')}`:`<p class="none">服薬の記録はまだありません</p>`}
+    <p>副作用</p>${se.length?`<p>${se.map(([k,n])=>`${esc(k)} ${n}日`).join('、')}</p>`:'<p class="none">記録なし</p>'}
+    ${memos.length?`<p>服薬メモ</p>${list(memos,'')}`:''}</section>`;
+  const sl=rec.map(sleepOf).filter(v=>v!=null);
+  const tm=(arr,night)=>{const v=arr.filter(Boolean).map(hm).map(x=>night&&x<720?x+1440:x);if(!v.length)return'–';const a=Math.round(mean(v))%1440;return pad(Math.floor(a/60))+':'+pad(a%60)};
+  h+=`<section class="rp"><h3>睡眠</h3><div class="bigs">${big('平均睡眠',sl.length?mean(sl).toFixed(1):'–','h')}${big('平均の就寝',tm(rec.map(k=>D(k).bed),true))}${big('平均の起床',tm(rec.map(k=>D(k).wake),false))}</div></section>`;
+  const mo=rec.map(k=>D(k).mood).filter(Boolean),bd=tally(rec,d=>d.tags.filter(x=>BODY.includes(x)));
+  h+=`<section class="rp"><h3>気分・からだ・こころ</h3><div class="bigs">${big('気分の平均（1〜5）',mo.length?mean(mo).toFixed(1):'–')}</div>
+    ${bd.length?`<p>${bd.map(([k,n])=>`${esc(k)} ${n}日`).join('、')}</p>`:'<p class="none">記録なし</p>'}</section>`;
+  const ci=cycleInfo(),st=ci.starts.filter(x=>x>=from&&x<=t);
+  if(ci.starts.length)h+=`<section class="rp"><h3>生理</h3><p>期間中の開始日：${st.length?st.map(mdl).join('、'):'なし'}${ci.len?` ・ 平均周期 ${ci.len}日`:''}</p>
+    ${cnt(rec,k=>D(k).tags.includes('不正出血'))?`<p>不正出血：${rec.filter(k=>D(k).tags.includes('不正出血')).map(mdl).join('、')}</p>`:''}</section>`;
+  // daily strip
+  const rows=[['頭痛',k=>D(k).sym.head,v=>v?`color-mix(in srgb,var(--bad) ${v*24}%,var(--surface2))`:''],['ニキビ',k=>D(k).sym.skin,v=>v?`color-mix(in srgb,var(--bad) ${v*24}%,var(--surface2))`:''],['眠気',k=>D(k).sym.sleepy,v=>v?`color-mix(in srgb,var(--bad) ${v*24}%,var(--surface2))`:''],['気分',k=>D(k).mood||null,v=>`color-mix(in srgb,var(--good) ${v*14}%,var(--surface2))`]];
+  h+=`<section class="rp"><h3>毎日の記録</h3><div class="heatwrap" style="padding:6px"><table class="heat"><tr><th class="rl"></th>${ds.map(k=>`<th>${parse(k).getDate()}</th>`).join('')}</tr>`;
+  for(const[n,f,c]of rows)h+=`<tr><th class="rl">${n}</th>${ds.map(k=>{if(!hasData(peek(k)))return'<td class="na">·</td>';const v=f(k);return v==null?'<td class="na">·</td>':`<td style="background:${c(v)}">${v||''}</td>`}).join('')}</tr>`;
+  if(ms)h+=`<tr><th class="rl">服薬</th>${ds.map(k=>{const d=peek(k);if(!hasData(d)||k<ms)return'<td class="na">·</td>';const n=(d.med.am?1:0)+(d.med.pm?1:0);return `<td style="background:${n===2?'color-mix(in srgb,var(--good) 35%,var(--surface2))':n===1?'color-mix(in srgb,var(--warn) 40%,var(--surface2))':'color-mix(in srgb,var(--bad) 40%,var(--surface2))'}">${n===2?'✓':n===1?'△':'×'}</td>`}).join('')}</tr>`;
+  h+=`</table></div><p class="fine" style="margin:0">数字は0〜3の強さ（気分は1〜5）。服薬は ✓両方 △片方 ×なし。</p></section></div>`;
+  h+=`<p class="fine">このアプリの記録をまとめたものです。診断ではありません。</p>`;
+  $('#v-report').innerHTML=h;
+}
+$('#v-report').addEventListener('click',e=>{const b=e.target.closest('[data-rr]');if(b&&!b.disabled){repRange=b.dataset.rr;renderReport()}});
+
 setInterval(()=>{if(view==='day'&&dayTab==='time'&&cur===today()&&anchor===null)renderTime()},60000);
 
-loadCats();loadLocal();applyCats();buildCond();render();
+loadCats();loadLocal();loadWx();applyCats();buildCond();render();fetchWx();
 if('serviceWorker' in navigator)window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
 </script>
 </body>
