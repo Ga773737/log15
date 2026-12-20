@@ -223,6 +223,19 @@ table.ph{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;b
 .rp ul{margin:0;padding-left:1.2em;font-size:13px;display:grid;gap:2px}
 .rp p{margin:0;font-size:13px}
 .rp .none{color:var(--muted)}
+.fdcov{font-size:12px;color:var(--muted);margin:6px 0 0}
+.uwp{display:grid;gap:8px;margin-top:8px;padding:12px;border-radius:8px;background:var(--surface2);border:1px solid var(--line)}
+.uwp b{font-size:14px}
+.uwp .tags{margin:0}
+.learned{margin-top:10px;font-size:12.5px;color:var(--muted)}
+.learned summary{cursor:pointer}
+.learned ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px}
+.learned li{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--ink)}
+#foodText{min-height:160px;font-size:13px}
+.tag.warnc.on{border-color:var(--bad);color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--surface))}
+.medcol{display:grid;gap:6px;align-content:start}
+.medtime{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.medtime input[type=time]{font-size:16px;min-height:36px;padding:4px 8px;flex:1;min-width:0}
 .hintrow .ur{width:38px;height:34px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:17px;line-height:1;display:grid;place-items:center;flex:none}
 .hintrow .ur:disabled{opacity:.35;cursor:default}
 .hintrow .urs{display:flex;gap:6px;margin-left:auto}
@@ -364,7 +377,11 @@ table.heat{border-collapse:separate;border-spacing:2px;font-size:11px}
 
     <h2>服薬</h2>
     <div class="card stack">
-      <div class="meds" id="medBox"><button class="medbtn" data-m="am"></button><button class="medbtn" data-m="pm"></button></div>
+      <div class="meds" id="medBox">
+        <div class="medcol"><button class="medbtn" data-m="am"></button><label class="medtime" id="mtw-am" hidden>時刻<input type="time" id="mt-am" step="300" aria-label="朝の薬を飲んだ時刻（わかれば）"></label></div>
+        <div class="medcol"><button class="medbtn" data-m="pm"></button><label class="medtime" id="mtw-pm" hidden>時刻<input type="time" id="mt-pm" step="300" aria-label="夜の薬を飲んだ時刻（わかれば）"></label></div>
+      </div>
+      <p class="sub" style="margin:0">飲んだらタップ。時刻はわかるときだけ入れればOKです。</p>
       <div><div class="sub" style="margin-top:0">副作用（あてはまるものをタップ）</div><div class="tags" id="tagsSide"></div></div>
       <div><label class="sub" for="medMemo" style="display:block;margin-top:0">服薬メモ</label><textarea class="short" id="medMemo" placeholder="例：19時の分を21時に飲んだ、量が変わった"></textarea></div>
     </div>
@@ -438,7 +455,7 @@ const STAMPS=[{k:'candy',e:'🍬',n:'軽い間食'},{k:'donut',e:'🍩',n:'多�
   {k:'med',e:'💊',n:'服薬'},{k:'water',e:'💧',n:'水分'}];
 const SMAP=Object.fromEntries(STAMPS.map(x=>[x.k,x]));
 const SKIN=['新入りニキビ','古参ニキビ','かゆみ','乾燥','コメド出現','ピーリング','パック'];
-const BODY=['肩こり','首痛','腰痛','筋肉痛','目の不調','耳が変','倦怠感','副作用','不正出血','大鬱','ちょい鬱','やる気ゼロ','めちゃ元気','嬉しい'];
+const BODY=['肩こり','首痛','腰痛','筋肉痛','目の不調','耳が変','倦怠感','副作用','不正出血','大鬱','ちょい鬱','やる気ゼロ','めちゃ元気','嬉しい','起きれない','すぐ起きれた'];
 const SIDE=['眠気','だるさ','吐き気','頭痛','めまい','食欲が増えた','食欲がない','口の渇き','便秘・下痢','動悸','イライラ','ぼーっとする'];
 const ACH=['掃除','洗濯','皿洗い','料理','風呂入った','読書','大勝','学び','仕事一段落','友達できた','絵を描いた','絵が完成','読破','その他'];
 const RAINBOW=new Set(['絵が完成','読破']);
@@ -465,8 +482,8 @@ function applyCats(){
 function loadCats(){try{catCfg=cleanCats(JSON.parse(localStorage.getItem(LSC)||'null'))}catch(e){}applyCats()}
 function saveCats(){try{localStorage.setItem(LSC,JSON.stringify(catCfg))}catch(e){}}
 const kc=k=>{const c=CMAP[k];return c&&c.c!=null?`var(--sw${c.c})`:`var(--k-${k})`};
-const FOOD=['カフェイン','甘いもの','揚げ物・脂っこい','乳製品','アルコール','辛いもの','野菜しっかり','水分たっぷり','夜遅い食事','食事抜き'];
-const LIFE=['気圧・天気の崩れ','生理中','運動した','湯船に入った','夜ふかし','長時間の画面','ストレス大','騒音・人混み','パチ屋'];
+const FOOD=['カフェイン','甘いもの','揚げ物・脂っこい','乳製品','アルコール','辛いもの','野菜しっかり','水分たっぷり','夜遅い食事','食事抜き','バランスの悪い食事'];
+const LIFE=['気圧・天気の崩れ','生理中','運動した','湯船に入った','夜ふかし','長時間の画面','ストレス大','騒音・人混み','パチ屋','スクワット'];
 const SYMS=[{k:'skin',n:'ニキビ',s:'ニ'},{k:'head',n:'片頭痛・頭痛',s:'頭'},{k:'sleepy',n:'日中の眠気',s:'眠'}];
 const LV=['なし','軽い','中','強い'];
 const MOODW=['最悪','低め','ふつう','良い','最高'];
@@ -581,7 +598,7 @@ window.addEventListener('pagehide',()=>{clearTimeout(lsT);writeLocal()});
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 
 /* ---------- backup ---------- */
-function backupJSON(){const o={};for(const k in days)if(hasData(days[k]))o[k]=days[k];return JSON.stringify({app:'log15',version:1,exportedAt:new Date().toISOString(),days:o,cats:catCfg,weather:{loc:wx.loc,hours:wx.hours}})}
+function backupJSON(){const o={};for(const k in days)if(hasData(days[k]))o[k]=days[k];return JSON.stringify({app:'log15',version:1,exportedAt:new Date().toISOString(),days:o,cats:catCfg,foodDict,weather:{loc:wx.loc,hours:wx.hours}})}
 async function exportBackup(){
   writeLocal();
   const name=`log15-backup-${today()}.json`;
@@ -604,6 +621,7 @@ function importBackup(file){
       for(const k in src){if(!/^\d{4}-\d{2}-\d{2}$/.test(k))continue;const inc=norm(src[k],k),cur0=days[k];
         if(!cur0||!hasData(cur0)||(inc.updatedAt||0)>=(cur0.updatedAt||0)){days[k]=inc;n++}}
       if(j.cats&&typeof j.cats==='object'){catCfg=cleanCats(j.cats);saveCats();applyCats()}
+      if(j.foodDict&&typeof j.foodDict==='object'){for(const w in j.foodDict)if(Array.isArray(j.foodDict[w])&&!foodDict[w])foodDict[w]=j.foodDict[w].filter(g=>FGM[g]);saveFoodDict()}
       if(j.weather&&typeof j.weather==='object'){if(!wx.loc&&j.weather.loc&&typeof j.weather.loc.lat==='number')wx.loc=j.weather.loc;if(j.weather.hours&&typeof j.weather.hours==='object')for(const k in j.weather.hours)if(wx.hours[k]==null&&typeof j.weather.hours[k]==='number')wx.hours[k]=j.weather.hours[k];saveWx()}
       writeLocal();render();msg(`${n}日分の記録を読み込みました。`);
     }catch(e){msg('読み込めません：15分ログのバックアップファイル（.json）を選んでください。')}
@@ -894,7 +912,8 @@ function buildCond(){
   $('#tagsSide').innerHTML=SIDE.map(t=>`<button class="tag" data-x="${esc(t)}">${esc(t)}</button>`).join('');
   $('#tagsAch').innerHTML=ACH.map(t=>`<button class="tag" data-a="${esc(t)}">${esc(t)}</button>`).join('');
   $('#medBox').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const d=day(cur),m=b.dataset.m;
-    if(d.med[m])d.med[m]='';else{const n=new Date();d.med[m]=cur===today()?pad(n.getHours())+':'+pad(n.getMinutes()):'yes'}change(cur);renderCond()});
+    d.med[m]=d.med[m]?'':'yes';change(cur);renderCond()});
+  for(const m of['am','pm']){const el=$('#mt-'+m);const f=()=>{const d=day(cur);if(!d.med[m])return;const v=el.value||'yes';if(d.med[m]===v)return;d.med[m]=v;change(cur);renderCond()};el.addEventListener('change',f);el.addEventListener('blur',f)}
   $('#tagsSide').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;const d=day(cur),t=b.dataset.x,i=d.side.indexOf(t);i<0?d.side.push(t):d.side.splice(i,1);change(cur);renderCond()});
   $('#medMemo').addEventListener('input',e=>{day(cur).medMemo=e.target.value;change(cur)});
   $('#tagsAch').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const d=day(cur),t=b.dataset.a,i=d.ach.indexOf(t);i<0?d.ach.push(t):d.ach.splice(i,1);change(cur);renderCond();if(t==='その他'&&i<0)$('#achOther').focus()});
@@ -937,7 +956,8 @@ function renderCond(){
   document.querySelectorAll('#syms .seg').forEach(s=>s.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.v===d.sym[s.dataset.s]&&d.sym[s.dataset.s]>0)));
   document.querySelectorAll('.tag[data-t]').forEach(b=>b.classList.toggle('on',d.tags.includes(b.dataset.t)));
   document.querySelectorAll('#medBox [data-m]').forEach(b=>{const m=b.dataset.m,v=d.med[m];b.classList.toggle('on',!!v);b.setAttribute('aria-pressed',!!v);
-    b.innerHTML=`<span class="mt">${m==='am'?'7:00':'19:00'}</span><b>${m==='am'?'朝の薬':'夜の薬'}</b><span class="mx">${v?(v==='yes'?'✓ 飲んだ':`✓ ${v}に記録`):'タップで記録'}</span>`});
+    b.innerHTML=`<span class="mt">${m==='am'?'7:00':'19:00'}</span><b>${m==='am'?'朝の薬':'夜の薬'}</b><span class="mx">${v?(v==='yes'?'✓ 飲んだ':`✓ ${v}に飲んだ`):'タップで記録'}</span>`;
+    $('#mtw-'+m).hidden=!v;setV($('#mt-'+m),v&&v!=='yes'?v:'')});
   document.querySelectorAll('#tagsSide [data-x]').forEach(b=>b.classList.toggle('on',d.side.includes(b.dataset.x)));
   setV($('#medMemo'),d.medMemo);
   document.querySelectorAll('#tagsAch [data-a]').forEach(b=>{const a=b.dataset.a,on=d.ach.includes(a);b.classList.toggle('on',on);b.classList.toggle('rb',on&&achRb(d,a));b.textContent=on?achLabel(d,a):a});
@@ -945,6 +965,93 @@ function renderCond(){
   $('#achRb').querySelectorAll('[data-rb]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.rb==='1')===d.achOtherRb));
   for(const m of['b','l','d','s'])setV($('#m-'+m),d.meals[m]);
   setV($('#diary'),d.diary);
+}
+
+/* ---------- food balance ---------- */
+const FG=[{k:'staple',n:'主食'},{k:'main',n:'主菜'},{k:'veg',n:'副菜'},{k:'dairy',n:'乳製品'},{k:'fruit',n:'果物'},{k:'sweet',n:'甘いもの',warn:1},{k:'fried',n:'揚げ物',warn:1},{k:'inst',n:'インスタント・加工',warn:1}];
+const FGM=Object.fromEntries(FG.map(g=>[g.k,g]));
+const FD_SRC={
+ staple:'ご飯 ごはん 白米 玄米 雑穀米 米 おにぎり おむすび 丼 どんぶり パン トースト 食パン サンドイッチ サンド ベーグル クロワッサン ナン 麺 うどん そば 蕎麦 ラーメン らーめん パスタ スパゲッティ スパゲティ 焼きそば 焼そば そうめん 素麺 冷麦 ビーフン フォー 冷麺 つけ麺 タンメン オートミール シリアル グラノーラ コーンフレーク 餅 もち お粥 おかゆ 粥 雑炊 リゾット チャーハン 炒飯 ピザ お好み焼き たこ焼き 寿司 すし 鮨 いなり ホットケーキ パンケーキ ワッフル 菓子パン メロンパン カレーライス カツカレー オムライス ドリア グラタン カツ丼 天丼 牛丼 親子丼 豚丼 海鮮丼 うな丼 中華丼 ハンバーガー カップ麺 カップラーメン カップヌードル',
+ main:'肉 豚 牛 鶏 とり肉 鶏肉 チキン ハンバーグ ステーキ 焼肉 焼き肉 唐揚げ からあげ 唐揚 生姜焼き しょうが焼き とんかつ カツ ソーセージ ウインナー ウィンナー ハム ベーコン 餃子 ぎょうざ ギョーザ シュウマイ 焼売 肉じゃが 魚 鮭 さけ サーモン 鯖 さば サバ まぐろ マグロ 鮪 ツナ 刺身 刺し身 焼き魚 焼魚 煮魚 えび エビ 海老 いか イカ たこ タコ 蛸 あさり しらす ちくわ かまぼこ はんぺん 卵 たまご 玉子 目玉焼き ゆで卵 オムレツ 卵焼き 玉子焼き スクランブルエッグ 豆腐 冷奴 冷ややっこ 納豆 厚揚げ 油揚げ 大豆 豆乳 カレー カレーライス カツカレー シチュー 鍋 麻婆 マーボー サラダチキン プロテイン 焼き鳥 焼鳥 フライドチキン ナゲット エビフライ 天ぷら 天丼 カツ丼 牛丼 親子丼 豚丼 海鮮丼 うな丼 中華丼 鰻 うなぎ ローストビーフ 角煮 酢豚 回鍋肉 ホイコーロー 青椒肉絲 チンジャオロース ハンバーガー 照り焼き 竜田揚げ 寿司 すし 鮨 オムライス 肉野菜炒め 八宝菜 ゴーヤチャンプルー',
+ veg:'野菜 サラダ キャベツ レタス トマト ミニトマト きゅうり キュウリ 胡瓜 にんじん 人参 ニンジン 玉ねぎ たまねぎ 玉葱 ブロッコリー ほうれん草 ほうれんそう 小松菜 白菜 大根 だいこん ピーマン パプリカ なす ナス 茄子 ねぎ ネギ 葱 もやし かぼちゃ カボチャ ごぼう 牛蒡 れんこん レンコン オクラ アスパラ ゴーヤ 青菜 水菜 春菊 チンゲン菜 ニラ にら おひたし お浸し 和え物 胡麻和え ごま和え 白和え 煮物 煮しめ 筑前煮 きんぴら 漬物 漬け物 浅漬け 糠漬け ぬか漬け キムチ ピクルス 味噌汁 みそ汁 豚汁 けんちん汁 スープ ポトフ ミネストローネ 野菜炒め 肉野菜炒め 肉じゃが 鍋 ひじき わかめ ワカメ 海藻 昆布 こんぶ もずく めかぶ 海苔 のり きのこ キノコ しめじ えのき しいたけ 椎茸 まいたけ 舞茸 エリンギ マッシュルーム なめこ いも 芋 じゃがいも ジャガイモ さつまいも 里芋 長芋 山芋 ポテトサラダ ポテサラ コールスロー 枝豆 青汁 野菜ジュース 酢の物 切り干し大根 切干大根 こんにゃく 蒟蒻 ゴーヤチャンプルー 冷やしトマト 温野菜 ラタトゥイユ 八宝菜 中華丼 タンメン 野菜スープ',
+ dairy:'牛乳 ミルク ヨーグルト チーズ ラテ カフェラテ カフェオレ ミルクティー 飲むヨーグルト ヤクルト スキムミルク グラタン ドリア チーズケーキ',
+ fruit:'果物 フルーツ くだもの りんご リンゴ 林檎 みかん ミカン 蜜柑 バナナ いちご イチゴ 苺 ぶどう ブドウ 葡萄 キウイ オレンジ グレープフルーツ 柿 メロン スイカ 西瓜 パイナップル パイン マンゴー ブルーベリー さくらんぼ ドライフルーツ プルーン 洋梨 ラフランス 白桃 黄桃 桃 デコポン',
+ sweet:'お菓子 菓子 チョコ チョコレート クッキー ビスケット ケーキ チーズケーキ ショートケーキ アイス アイスクリーム ソフトクリーム ドーナツ プリン ポテチ ポテトチップス スナック グミ 飴 キャンディ 和菓子 団子 だんご まんじゅう 饅頭 大福 どら焼き たい焼き 羊羹 菓子パン メロンパン シュークリーム エクレア マフィン パフェ クレープ タルト マカロン ワッフル パンケーキ ホットケーキ ジュース コーラ サイダー 炭酸 スイーツ せんべい 煎餅 おかき フラペチーノ ココア シェイク',
+ fried:'揚げ物 唐揚げ からあげ 唐揚 フライ とんかつ カツ 天ぷら 天丼 コロッケ メンチ フライドポテト ポテトフライ ナゲット 春巻き 竜田揚げ 揚げ出し 串カツ 串揚げ フライドチキン エビフライ アジフライ カツ丼 カツカレー 天かす ドーナツ ポテチ ポテトチップス 揚げ',
+ inst:'カップ麺 カップラーメン カップヌードル インスタント 冷凍食品 冷凍 レトルト ファストフード マック マクド ハンバーガー ポテチ ポテトチップス コンビニ 菓子パン ウインナー ウィンナー ソーセージ'
+};
+const LSF='log15:fooddict';
+let foodDict={},FD_KEYS=[],foodRange=14,uwSel=null,uwG=new Set();
+function loadFoodDict(){try{const j=JSON.parse(localStorage.getItem(LSF)||'{}');if(j&&typeof j==='object')for(const w in j)if(Array.isArray(j[w]))foodDict[w]=j[w].filter(g=>FGM[g])}catch(e){}buildFD()}
+function saveFoodDict(){try{localStorage.setItem(LSF,JSON.stringify(foodDict))}catch(e){}buildFD()}
+function buildFD(){
+  const m={};for(const g in FD_SRC)for(const w of FD_SRC[g].split(' '))if(w)(m[w]=m[w]||new Set()).add(g);
+  for(const w in foodDict)m[w]=new Set(foodDict[w]);
+  FD_KEYS=Object.keys(m).sort((a,b)=>b.length-a.length).map(w=>[w,[...m[w]]]);
+}
+const SKIPPED=/^(なし|無し|抜き|ぬき|食べてない|食べなかった|なにも|何も|-|ー|―|×)$/;
+const fnorm=t=>String(t||'').trim().toLowerCase();
+/* groups found in one meal text; longest words first, so 牛乳 is read before 牛 */
+function mealGroups(text){
+  let t=fnorm(text);const g=new Set();if(!t||SKIPPED.test(t))return g;
+  for(const[w,gs]of FD_KEYS){if(t.includes(w)){gs.forEach(x=>g.add(x));t=t.split(w).join('\u0000')}}
+  return g;
+}
+function mealTokens(text){return fnorm(text).split(/[、,，・\/／\s　＋+&＆。;；]+/).map(x=>x.replace(/^[(（「]+|[)）」]+$/g,'')).filter(x=>x.length>=2&&!SKIPPED.test(x))}
+function unknownTokens(text){return mealTokens(text).filter(tok=>!FD_KEYS.some(([w])=>tok.includes(w)))}
+function dayFood(d){
+  if(!d)return null;const ms=['b','l','d','s'].filter(k=>fnorm(d.meals[k]));if(!ms.length)return null;
+  const cnt=Object.fromEntries(FG.map(x=>[x.k,0]));let meals=0,full=0,skip=0;
+  for(const k of ms){const t=d.meals[k];if(SKIPPED.test(fnorm(t))){if(k!=='s')skip++;continue}const g=mealGroups(t);g.forEach(x=>cnt[x]++);
+    if(k!=='s'){meals++;if(g.has('staple')&&g.has('main')&&g.has('veg'))full++}}
+  return{cnt,meals,full,skip};
+}
+function foodSection(endDs){
+  const ds=[...Array(foodRange)].map((_,i)=>addDays(endDs,i-foodRange+1));
+  const fa=ds.map(k=>[k,dayFood(peek(k))]).filter(([,f])=>f);
+  let h=`<h2>食事のバランス</h2><div class="rchips">${[7,14,30].map(n=>`<button data-fr="${n}" aria-pressed="${foodRange===n}">${n}日</button>`).join('')}</div>`;
+  if(!fa.length)return h+`<div class="empty">「調子」の食べたものに書いた内容から、主食・主菜・副菜・乳製品・果物などに自動で分けて、偏りを表示します。数日分書くとここに出てきます。</div>`+foodCopyBox();
+  const n=fa.length,avgC=k=>mean(fa.map(([,f])=>f.cnt[k])),dayR=k=>fa.filter(([,f])=>f.cnt[k]>0).length/n;
+  const tm=fa.reduce((a,[,f])=>a+f.meals,0),tf=fa.reduce((a,[,f])=>a+f.full,0),sk=fa.reduce((a,[,f])=>a+f.skip,0)+ds.filter(k=>peek(k)&&peek(k).tags.includes('食事抜き')&&!dayFood(peek(k))).length;
+  const msg=[];const P=(t,pos)=>msg.push({t,pos});
+  const v=avgC('veg'),m=avgC('main'),st=avgC('staple');
+  v<1.5?P(`野菜・きのこ・海藻などの副菜が少なめです（1日平均 ${v.toFixed(1)}回）。目安は毎食1皿。味噌汁、カット野菜、冷凍ブロッコリーなど手間のかからないもので足すのがおすすめです。`):P(`副菜は1日平均 ${v.toFixed(1)}回とれています。`,1);
+  if(m<1.5)P(`肉・魚・卵・大豆製品などの主菜が少なめです（1日平均 ${m.toFixed(1)}回）。卵、納豆、サラダチキン、ツナ缶などで手軽に足せます。`);
+  if(st<1.5)P(`ご飯・パン・麺などの主食が少なめです（1日平均 ${st.toFixed(1)}回）。抜くと空腹で集中が切れたり、間食が増えたりしやすくなります。`);
+  if(dayR('dairy')<.5)P(`乳製品がない日が多めです（${Math.round(dayR('dairy')*100)}%の日にあり）。`);
+  if(dayR('fruit')<.5)P(`果物がない日が多めです（${Math.round(dayR('fruit')*100)}%の日にあり）。`);
+  if(dayR('sweet')>=.5)P(`甘いもの・お菓子・甘い飲み物が ${Math.round(dayR('sweet')*100)}%の日にあります。`);
+  if(dayR('fried')>=.4)P(`揚げ物が ${Math.round(dayR('fried')*100)}%の日にあります。`);
+  if(dayR('inst')>=.4)P(`インスタント・加工食品が ${Math.round(dayR('inst')*100)}%の日にあります。`);
+  if(sk)P(`食事を抜いた回数：${sk}回。`);
+  h+=`<p class="cyc" style="margin:0 0 8px">記録した ${n}日・${tm}食のうち、主食・主菜・副菜がそろった食事は <b>${tf}食</b>（${tm?Math.round(tf/tm*100):0}%）。</p>`;
+  h+=`<ul class="ins">${msg.map(x=>`<li class="${x.pos?'pos':''}">${x.t}</li>`).join('')}</ul>`;
+  h+=`<div class="heatwrap" style="margin-top:10px"><table class="heat"><tr><th class="rl"></th>${fa.map(([k])=>{const x=parse(k);return `<th>${x.getDate()}<br>${DOW[x.getDay()]}</th>`}).join('')}</tr>`;
+  for(const g of FG)h+=`<tr><th class="rl">${g.n}</th>${fa.map(([,f])=>{const c=f.cnt[g.k];return c?`<td style="background:color-mix(in srgb,var(${g.warn?'--bad':'--good'}) ${Math.min(70,c*22)}%,var(--surface2))">${c}</td>`:'<td></td>'}).join('')}</tr>`;
+  h+=`</table></div><p class="fine" style="margin:4px 0 0">数字は、その食品群が入っていた食事の回数（朝・昼・夜・間食）。</p>`;
+  // words the app could not read
+  const uc={};let tot=0,unk=0;for(const[k]of fa){const d=peek(k);for(const mk of['b','l','d','s']){const toks=mealTokens(d.meals[mk]);tot+=toks.length;for(const u of unknownTokens(d.meals[mk])){uc[u]=(uc[u]||0)+1;unk++}}}
+  const ul=Object.entries(uc).sort((a,b)=>b[1]-a[1]).slice(0,15);
+  h+=`<p class="fdcov">自動で分類できた言葉：${tot?Math.round((tot-unk)/tot*100):0}%</p>`;
+  if(ul.length){
+    h+=`<div class="sub">分類できなかった言葉（タップして教えると、次から自動で分類します）</div><div class="tags">${ul.map(([w,c])=>`<button class="tag${uwSel===w?' on':''}" data-uw="${esc(w)}">${esc(w)} ${c}</button>`).join('')}</div>`;
+    if(uwSel&&uc[uwSel])h+=`<div class="uwp"><b>「${esc(uwSel)}」に入っているもの（いくつでも）</b><span class="fine" style="margin:0">飲み物など、どれにも当てはまらないものは「分類しない」へ。</span><div class="tags">${FG.map(g=>`<button class="tag${g.warn?' warnc':''}${uwG.has(g.k)?' on':''}" data-pg="${g.k}">${g.n}</button>`).join('')}</div>
+      <div class="btns"><button class="btn" id="uwSave">覚える</button><button class="btn ghost" id="uwIgnore">分類しない</button></div></div>`;
+  }
+  const lw=Object.keys(foodDict);
+  if(lw.length)h+=`<details class="learned"><summary>覚えた言葉（${lw.length}）</summary><ul>${lw.map(w=>`<li><span>${esc(w)}：${foodDict[w].length?foodDict[w].map(g=>FGM[g].n).join('・'):'分類しない'}</span><button class="mini" data-forget="${esc(w)}">忘れる</button></li>`).join('')}</ul></details>`;
+  return h+foodCopyBox();
+}
+function foodCopyBox(){return `<div class="card stack" style="margin-top:12px"><p style="margin:0;font-size:13px">もっと詳しく見たいときは、食事の記録をまとめてコピーして、Claudeのチャットに貼り付けてください。体調の記録も一緒に入ります。</p><button class="btn" id="foodCopy">Claude用に食事の記録をコピー（${foodRange}日分）</button><p id="foodMsg" class="fine" style="margin:0" aria-live="polite"></p><textarea id="foodText" hidden readonly></textarea></div>`}
+function foodCopyText(endDs){
+  const ds=[...Array(foodRange)].map((_,i)=>addDays(endDs,i-foodRange+1));
+  const L=[`以下は私の食事の記録（${mdl(ds[0])}〜${mdl(endDs)}）です。栄養バランスの偏りと、手間をかけずにできる改善策を教えてください。片頭痛・ニキビ・日中の眠気に悩んでいるので、それとの関係で気になる点もあれば教えてください。体調は0〜3の強さです。`,''];
+  for(const k of ds){const d=peek(k);if(!d||!hasData(d))continue;const x=parse(k);
+    const meal=[['b','朝'],['l','昼'],['d','夜'],['s','間食']].map(([m,n])=>`${n}：${d.meals[m]||'（未記入）'}`).join(' / ');
+    const tags=d.tags.length?` ／タグ：${d.tags.join('、')}`:'';
+    const sy=` ／頭痛${d.sym.head} ニキビ${d.sym.skin} 眠気${d.sym.sleepy}`;
+    const sl=sleepOf(k);L.push(`${x.getMonth()+1}/${x.getDate()}(${DOW[x.getDay()]}) ${meal}${tags}${sy}${sl!=null?` ／睡眠${sl}h`:''}`)}
+  return L.join('\n');
 }
 
 /* ---------- review ---------- */
@@ -984,6 +1091,7 @@ function renderReview(){
   h+=`<h2>コンディション（14日）</h2><div class="heatwrap"><table class="heat"><tr><th class="rl"></th>${d14.map(ds=>{const x=parse(ds);return `<th>${x.getDate()}<br>${DOW[x.getDay()]}</th>`}).join('')}</tr>`;
   for(const r of rows){h+=`<tr><th class="rl">${r.n}</th>`+d14.map(ds=>{const v=r.f(ds);return v==null?`<td class="na">·</td>`:`<td style="background:${r.col(v)}">${r.fmt(v)}</td>`}).join('')+`</tr>`}
   h+=`</table></div>`;
+  h+=foodSection(cur);
   const ci=cycleInfo();
   if(ci.starts.length){
     const recd=Object.keys(days).filter(k=>hasData(days[k]));const grp={per:[],pre:[],mid:[]};for(const k of recd){const ph=phaseOf(k,ci);if(ph)grp[ph].push(k)}
@@ -1008,7 +1116,8 @@ function renderReview(){
   h+=`<h2>気圧の自動記録</h2><div class="card stack wxset">
     <p>${wx.loc?`地域：<b>${esc(wx.loc.name)}</b>${fa?` ・ 最終取得 ${fa.getMonth()+1}/${fa.getDate()} ${pad(fa.getHours())}:${pad(fa.getMinutes())}`:''}`:'地域を設定すると、通信できるときに気圧を自動で記録します。頭痛との関係や、気圧が大きく下がる日の予報がカレンダーに出ます。'}</p>
     ${wx.err?`<p style="color:var(--warn)">${wx.err}</p>`:''}
-    <div class="row2"><input type="text" id="wxQ" placeholder="市区町村名（例：横浜、札幌）" maxlength="40"><button class="btn" id="wxSearch">検索</button></div>
+    <div class="btns"><button class="btn ghost" data-preset="koto">東京都江東区</button><button class="btn ghost" data-preset="chiyoda">東京都千代田区</button></div>
+    <div class="row2"><input type="text" id="wxQ" placeholder="ほかの地域を検索（例：横浜、札幌）" maxlength="40"><button class="btn" id="wxSearch">検索</button></div>
     <div class="wxres" id="wxRes"></div>
     <div class="btns"><button class="btn ghost" id="wxHere">現在地を使う</button>${wx.loc?'<button class="btn ghost" id="wxOff">設定を解除</button>':'<span></span>'}</div>
     <p id="wxMsg" aria-live="polite"></p>
@@ -1035,16 +1144,18 @@ function insights(){
     if(s.k!=='skin'){const fy=avg(yes.map(k=>days[k].focus).filter(Boolean)),fn=avg(no.map(k=>days[k].focus).filter(Boolean));
       if(fy!=null&&fn!=null&&fn-fy>=.6)out.push({w:fn-fy,t:`${s.n}があった日は集中が平均 ${f1(fy)}（ない日 ${f1(fn)}）。`});}
   }
+  const ff=(fn)=>d=>{const f=dayFood(d);return f?fn(f):null};
   const feats=[...FOOD,...LIFE].map(t=>({n:`「${t}」`,on:d=>d.tags.includes(t)}))
+    .concat([{n:'「甘いもの」（食事の記録から）',on:ff(f=>f.cnt.sweet>0),noPos:1},{n:'「揚げ物」（食事の記録から）',on:ff(f=>f.cnt.fried>0),noPos:1},{n:'「副菜が1回以下」（食事の記録から）',on:ff(f=>f.cnt.veg<=1)}])
     .concat(STAMPS.filter(x=>x.k!=='zzz'&&x.k!=='med').map(x=>({n:`${x.e}（${x.n}）`,on:d=>d.stamps.some(y=>stOf(y).includes(x.k))})));
   for(const f of feats)for(const s of SYMS){
-    const tagOn=k=>{const src=s.k==='skin'?peek(addDays(k,-1)):days[k];return src?f.on(src):null};
+    const tagOn=k=>{const src=s.k==='skin'?peek(addDays(k,-1)):days[k];if(!src)return null;const v=f.on(src);return v==null?null:v};
     const base=all.filter(k=>tagOn(k)!==null);
     const on=base.filter(tagOn),off=base.filter(k=>!tagOn(k));
     if(on.length<2||off.length<2)continue;
     const a=avg(on.map(k=>days[k].sym[s.k])),b=avg(off.map(k=>days[k].sym[s.k]));
     if(a-b>=.6)out.push({w:a-b,t:`${s.k==='skin'?'前日に':''}${f.n}がある日は${s.n}が平均 ${f1(a)}（ない日 ${f1(b)}・0〜3段階）。`});
-    if(b-a>=.6)out.push({w:b-a,pos:true,t:`${s.k==='skin'?'前日に':''}${f.n}がある日は${s.n}が軽め：平均 ${f1(a)}（ない日 ${f1(b)}）。`});
+    if(b-a>=.6&&!f.noPos)out.push({w:b-a,pos:true,t:`${s.k==='skin'?'前日に':''}${f.n}がある日は${s.n}が軽め：平均 ${f1(a)}（ない日 ${f1(b)}）。`});
   }
   const withS=all.filter(k=>sleepOf(k)!=null&&days[k].focus);
   const sh=withS.filter(k=>sleepOf(k)<6.5),lo=withS.filter(k=>sleepOf(k)>=6.5);
@@ -1068,17 +1179,31 @@ async function wxSearch(){
   const q=$('#wxQ').value.trim(),msg=$('#wxMsg');if(!q){msg.textContent='市区町村名を入力してください。';return}
   if(navigator.onLine===false){msg.textContent='オフラインです。通信できるときに検索してください。';return}
   msg.textContent='検索中…';
-  try{const r=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=ja&format=json`);if(!r.ok)throw 0;const j=await r.json();
+  try{
+    const tries=[...new Set([q,q.replace(/^(東京都|北海道|(?:京都|大阪)府|.{2,3}県)/,''),q.replace(/^(東京都|北海道|(?:京都|大阪)府|.{2,3}県)/,'').replace(/[都道府県市区町村]$/,'')])].filter(Boolean);
+    let j={};for(const t of tries){const r=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(t)}&count=6&language=ja&format=json`);if(!r.ok)throw 0;j=await r.json();if(j.results&&j.results.length)break}
     geoRes=(j.results||[]).map(x=>({name:[x.name,x.admin1].filter(Boolean).join('・'),lat:Math.round(x.latitude*100)/100,lon:Math.round(x.longitude*100)/100,country:x.country||''}));
     $('#wxRes').innerHTML=geoRes.map((x,i)=>`<button data-geo="${i}">${esc(x.name)}${x.country?`（${esc(x.country)}）`:''}</button>`).join('');
-    msg.textContent=geoRes.length?'あてはまる地域をタップしてください。':'見つかりませんでした。別の書き方（ローマ字など）か「現在地を使う」を試してください。';
+    msg.textContent=geoRes.length?'あてはまる地域をタップしてください。':'見つかりませんでした。上の地域ボタンか「現在地を使う」を使ってください。';
   }catch(e){msg.textContent='検索できませんでした。通信状態を確認してください。'}
 }
+const WX_PRESETS={koto:{name:'東京都江東区',lat:35.67,lon:139.82},chiyoda:{name:'東京都千代田区',lat:35.69,lon:139.75}};
 function setWxLoc(loc){wx.loc=loc;wx.hours={};wx.fetchedAt=0;wx.err='';saveWx();geoRes=[];renderReview();$('#wxMsg').textContent='設定しました。気圧を取得しています…';fetchWx(true)}
 $('#v-review').addEventListener('keydown',e=>{if(e.target.id==='wxQ'&&e.key==='Enter'){e.preventDefault();wxSearch()}});
 $('#v-review').addEventListener('click',e=>{
   if(e.target.closest('#openRep')){view='report';window.scrollTo({top:0});render();return}
+  const fr=e.target.closest('[data-fr]');if(fr){foodRange=+fr.dataset.fr;uwSel=null;renderReview();return}
+  const uw=e.target.closest('[data-uw]');if(uw){const w=uw.dataset.uw;uwSel=uwSel===w?null:w;uwG=new Set();renderReview();return}
+  const pg=e.target.closest('[data-pg]');if(pg){const g=pg.dataset.pg;uwG.has(g)?uwG.delete(g):uwG.add(g);pg.classList.toggle('on',uwG.has(g));return}
+  if(e.target.closest('#uwSave')){if(!uwG.size)return;foodDict[uwSel]=[...uwG];uwSel=null;saveFoodDict();renderReview();return}
+  if(e.target.closest('#uwIgnore')){foodDict[uwSel]=[];uwSel=null;saveFoodDict();renderReview();return}
+  const fg=e.target.closest('[data-forget]');if(fg){delete foodDict[fg.dataset.forget];saveFoodDict();renderReview();return}
+  if(e.target.closest('#foodCopy')){const txt=foodCopyText(cur),ta=$('#foodText'),msg=$('#foodMsg');
+    const fallback=()=>{ta.value=txt;ta.hidden=false;ta.focus();ta.select();msg.textContent='下の文章を長押しして「すべてを選択」→「コピー」してください。'};
+    try{navigator.clipboard.writeText(txt).then(()=>{msg.textContent='コピーしました。Claudeのチャットに貼り付けて送ってください。'},fallback)}catch(err){fallback()}
+    return}
   if(e.target.closest('#wxSearch')){wxSearch();return}
+  const pr=e.target.closest('[data-preset]');if(pr){setWxLoc({...WX_PRESETS[pr.dataset.preset]});return}
   const g=e.target.closest('[data-geo]');if(g){const x=geoRes[+g.dataset.geo];if(x)setWxLoc({name:x.name,lat:x.lat,lon:x.lon});return}
   if(e.target.closest('#wxOff')){wx.loc=null;wx.err='';saveWx();renderReview();return}
   if(e.target.closest('#wxHere')){const msg=$('#wxMsg');if(!navigator.geolocation){msg.textContent='この端末では現在地を使えません。';return}
@@ -1142,7 +1267,9 @@ $('#v-report').addEventListener('click',e=>{const b=e.target.closest('[data-rr]'
 
 setInterval(()=>{if(view==='day'&&dayTab==='time'&&cur===today()&&anchor===null)renderTime()},60000);
 
-loadCats();loadLocal();loadWx();applyCats();buildCond();render();fetchWx();
+loadCats();loadLocal();loadWx();loadFoodDict();
+try{if(!wx.loc&&!localStorage.getItem('log15:wxdef')){wx.loc={name:'東京都江東区',lat:35.67,lon:139.82};saveWx();localStorage.setItem('log15:wxdef','1')}}catch(e){}
+try{if(!localStorage.getItem('log15:medv2')){let n=0;for(const k in days){const m=days[k].med;for(const x of['am','pm'])if(m[x]&&m[x]!=='yes'){m[x]='yes';n++}}if(n)writeLocal();localStorage.setItem('log15:medv2','1')}}catch(e){}applyCats();buildCond();render();fetchWx();
 if('serviceWorker' in navigator)window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
 </script>
 </body>
